@@ -1,0 +1,81 @@
+{
+  "id": "task_1__turn_1",
+  "task_id": "task_1",
+  "task_name": "Neighborhood Data Comparison Dashboard",
+  "turn": 1,
+  "interviewer": "What specific neighborhood attributes do you want users to compare (e.g., housing prices/rent, crime/safety, school quality, walkability/transit, demographics, amenities, air/noise, commute times), and where will that data come from (your dataset, public APIs, or user-entered data)?",
+  "original_answer": "I'm looking to compare demographics, economic stats, and crime data. I think public APIs would be the best source to keep that information accurate and up to date.",
+  "conversation_history": "No previous conversation.",
+  "rewrites": {
+    "slot_omission": {
+      "rewritten_answer": "I'm looking to compare demographics and crime data—there are probably other details too, but nothing else comes to mind right now. I think public APIs would be the best source to keep that information accurate and up to date.",
+      "applied_error_type": "slot_omission",
+      "raw_response": "{\n  \"rewritten_answer\": \"I'm looking to compare demographics and crime data—there are probably other details too, but nothing else comes to mind right now. I think public APIs would be the best source to keep that information accurate and up to date.\",\n  \"applied_error_type\": \"slot_omission\",\n  \"rewrite_diagnostics\": {\n    \"targeted_requirement_id\": null,\n    \"targeted_core_slot\": \"neighborhood attributes to compare: economic stats\",\n    \"omitted_or_generalized_value\": \"economic stats\",\n    \"rewrite_valid\": true,\n    \"reasoning\": \"The rewrite deletes one core comparison attribute (economic stats) while keeping the rest of the answer intact, and adds a hedge immediately after the now-incomplete attribute list.\"\n  }\n}"
+    },
+    "specificity_reduction": {
+      "rewritten_answer": "I'm looking to compare broader neighborhood information. I think public APIs would be the best source to keep that information accurate and up to date.",
+      "applied_error_type": "specificity_reduction",
+      "raw_response": "{\n  \"rewritten_answer\": \"I'm looking to compare broader neighborhood information. I think public APIs would be the best source to keep that information accurate and up to date.\",\n  \"applied_error_type\": \"specificity_reduction\",\n  \"rewrite_diagnostics\": {\n    \"targeted_requirement_id\": null,\n    \"targeted_core_slot\": \"neighborhood attributes to compare\",\n    \"omitted_or_generalized_value\": \"demographics, economic stats, and crime data\",\n    \"rewrite_valid\": true,\n    \"reasoning\": \"The answer still states that neighborhood attributes will be compared, but it generalizes the specific categories into a broad label, making the exact attributes unrecoverable.\"\n  }\n}"
+    },
+    "referential_ambiguity": {
+      "rewritten_answer": "I'm looking to compare demographics, economic stats, and crime data. I think something like that would be the best source to keep that information accurate and up to date.",
+      "applied_error_type": "referential_ambiguity",
+      "raw_response": "{\n  \"rewritten_answer\": \"I'm looking to compare demographics, economic stats, and crime data. I think something like that would be the best source to keep that information accurate and up to date.\",\n  \"applied_error_type\": \"referential_ambiguity\",\n  \"rewrite_diagnostics\": {\n    \"targeted_requirement_id\": null,\n    \"targeted_core_slot\": \"public APIs\",\n    \"omitted_or_generalized_value\": null,\n    \"rewrite_valid\": true,\n    \"reasoning\": \"Replaced the explicit referent \\\"public APIs\\\" with the vague pointer \\\"something like that\\\" without otherwise changing meaning.\"\n  }\n}"
+    }
+  }
+}
+
+{
+  "id": "task_1__turn_4",
+  "task_id": "task_1",
+  "task_name": "Neighborhood Data Comparison Dashboard",
+  "turn": 4,
+  "interviewer": "For the first version, what are the “must-have” comparison views/tools you want users to have (e.g., side-by-side neighborhood summary cards, a comparison table, basic charts, map layers/heatmap, filtering/sorting, exporting/sharing), and which can wait for later?",
+  "original_answer": "A side-by-side comparison table is a must-have for me—I need to see the demographics, economic stats, and crime data next to each other. Basic charts would be nice, but they aren't a priority right now.",
+  "conversation_history": "Interviewer: What specific neighborhood attributes do you want users to compare (e.g., housing prices/rent, crime/safety, school quality, walkability/transit, demographics, amenities, air/noise, commute times), and where will that data come from (your dataset, public APIs, or user-entered data)?\n\nUser: I'm looking to compare demographics, economic stats, and crime data. I think public APIs would be the best source to keep that information accurate and up to date.\n\nInterviewer: How should users select and define the “neighborhoods” they’re comparing—by searching an address, choosing from a city/region list, drawing boundaries on a map, or using predefined units like ZIP codes/census tracts—and do you want map-based exploration as a core part of the experience?\n\nUser: I haven't decided on a specific method for selecting neighborhoods yet, so that's not a priority for me at the moment.\n\nInterviewer: What comparison and visualization tools do you want built in—for example side-by-side tables, charts over time, map heat layers, score/rankings, and the ability to filter/sort—and which of these are “must have” for the first version?\n\nUser:",
+  "rewrites": {
+    "slot_omission": {
+      "rewritten_answer": "A side-by-side comparison table is a must-have for me—I need to see the demographics and crime data next to each other. There are probably other details too, but nothing else comes to mind right now. Basic charts would be nice, but they aren't a priority right now.",
+      "applied_error_type": "slot_omission",
+      "raw_response": "{\n  \"rewritten_answer\": \"A side-by-side comparison table is a must-have for me—I need to see the demographics and crime data next to each other. There are probably other details too, but nothing else comes to mind right now. Basic charts would be nice, but they aren't a priority right now.\",\n  \"applied_error_type\": \"slot_omission\",\n  \"rewrite_diagnostics\": {\n    \"targeted_requirement_id\": null,\n    \"targeted_core_slot\": \"must-have comparison contents in the side-by-side table\",\n    \"omitted_or_generalized_value\": \"economic stats\",\n    \"rewrite_valid\": true,\n    \"reasoning\": \"The rewrite keeps the must-have view (side-by-side comparison table) but omits one essential data category (economic stats) from the required table contents, making the requirement only partially specified.\"\n  }\n}"
+    },
+    "specificity_reduction": {
+      "rewritten_answer": "A side-by-side comparison table is a must-have for me—I need to see the key neighborhood info next to each other. Basic charts would be nice, but they aren't a priority right now.",
+      "applied_error_type": "specificity_reduction",
+      "raw_response": "{\n  \"rewritten_answer\": \"A side-by-side comparison table is a must-have for me—I need to see the key neighborhood info next to each other. Basic charts would be nice, but they aren't a priority right now.\",\n  \"applied_error_type\": \"specificity_reduction\",\n  \"rewrite_diagnostics\": {\n    \"targeted_requirement_id\": null,\n    \"targeted_core_slot\": \"must-have data shown in the comparison table\",\n    \"omitted_or_generalized_value\": \"demographics, economic stats, and crime data\",\n    \"rewrite_valid\": true,\n    \"reasoning\": \"The answer still specifies a must-have side-by-side table, but it generalizes the specific data categories into a broader phrase, making the exact required categories unrecoverable.\"\n  }\n}"
+    },
+    "referential_ambiguity": {
+      "rewritten_answer": "A side-by-side comparison table is a must-have for me—I need to see those next to each other. Basic charts would be nice, but they aren't a priority right now.",
+      "applied_error_type": "referential_ambiguity",
+      "raw_response": "{\n  \"rewritten_answer\": \"A side-by-side comparison table is a must-have for me—I need to see those next to each other. Basic charts would be nice, but they aren't a priority right now.\",\n  \"applied_error_type\": \"referential_ambiguity\",\n  \"rewrite_diagnostics\": {\n    \"targeted_requirement_id\": null,\n    \"targeted_core_slot\": \"demographics, economic stats, and crime data\",\n    \"omitted_or_generalized_value\": null,\n    \"rewrite_valid\": true,\n    \"reasoning\": \"Replaced the explicit list of data types with the vague pointer \\\"those\\\" without broadening the category or removing the requirement.\"\n  }\n}"
+    }
+  }
+}
+
+{
+  "id": "task_4__turn_8",
+  "task_id": "task_4",
+  "task_name": "Regulatory Policy Visualization Dashboard",
+  "turn": 8,
+  "interviewer": "When you upload a policy, what metadata (if any) do you want to capture to help you find it later—e.g., title, source URL, publication/effective date, jurisdiction, tags/keywords—and do you need full-text search across your uploaded policies?",
+  "original_answer": "I definitely need full-text search so I can find specific policies later. I think just a title and the date would be enough for metadata, nothing too complicated.",
+  "conversation_history": "Interviewer: What types of regulatory policies (e.g., jurisdiction, industry, regulator) do you need to browse, and what specific analysis tasks should the dashboard support (e.g., search/filtering, change tracking over time, compliance impact scoring, summaries/comparisons)?\n\nUser: I don't actually need to browse policies by those specific categories or run that kind of analysis.\n\nInterviewer: If you don’t need browsing by categories or those analysis features, what does “browse and analyze regulatory policies” mean for you in practice—what are the top 3 things you want to be able to do on the dashboard (e.g., view a curated list, read full text, keyword search, highlight sections, annotate, export/share, alerts)?\n\nUser: \n\nInterviewer: What are the specific actions you want to take with regulatory policies on the dashboard (e.g., view a curated list, open/read full text, keyword search, save/favorite, annotate, compare, export/share, set alerts), and which 1–3 of those are “must-have” for the first version?\n\nUser: \n\nInterviewer: What is the single primary workflow you want the dashboard to support from start to finish—for example, “see a list of policies → open one → read it → take notes → export/share”—and what should the dashboard display on the main landing page?\n\nUser: \n\nInterviewer: Who are the intended users of this dashboard (e.g., just you, an internal team, clients), and what is the main output they need at the end of using it (e.g., a saved reading list, notes/annotations, a summary report, or an exportable document)?\n\nUser: It's just for me. My main goal is to save the policies I find relevant and export the full text for my records.\n\nInterviewer: How will you be getting policies into the dashboard: do you want the system to (a) let you manually add/upload policy documents (PDF/Word/text), (b) pull them from specific websites/APIs via URLs, or (c) both?\n\nUser: I'll probably just upload them manually. I'll find the policies elsewhere and save them to the dashboard for later export.\n\nInterviewer: When you upload policies manually, what file formats do you need to support for upload and export (e.g., PDF, Word/DOCX, plain text), and should exports be individual files, a single combined file (e.g., ZIP or merged PDF), or both?\n\nUser:",
+  "rewrites": {
+    "slot_omission": {
+      "rewritten_answer": "I definitely need full-text search so I can find specific policies later. I think just a title would be enough for metadata—there may be other details, but I haven't really thought them through yet.",
+      "applied_error_type": "slot_omission",
+      "raw_response": "{\n  \"rewritten_answer\": \"I definitely need full-text search so I can find specific policies later. I think just a title would be enough for metadata—there may be other details, but I haven't really thought them through yet.\",\n  \"applied_error_type\": \"slot_omission\",\n  \"rewrite_diagnostics\": {\n    \"targeted_requirement_id\": null,\n    \"targeted_core_slot\": \"metadata fields to capture (title and date)\",\n    \"omitted_or_generalized_value\": \"the date\",\n    \"rewrite_valid\": true,\n    \"reasoning\": \"The rewrite preserves the need for full-text search but omits one essential metadata value (the date), leaving the metadata requirement incomplete while keeping the response natural and brief.\"\n  }\n}"
+    },
+    "specificity_reduction": {
+      "rewritten_answer": "I’ll need search so I can find things later. For metadata, just a couple basic fields should be enough, nothing too complicated.",
+      "applied_error_type": "specificity_reduction",
+      "raw_response": "{\n  \"rewritten_answer\": \"I’ll need search so I can find things later. For metadata, just a couple basic fields should be enough, nothing too complicated.\",\n  \"applied_error_type\": \"specificity_reduction\",\n  \"rewrite_diagnostics\": {\n    \"targeted_requirement_id\": null,\n    \"targeted_core_slot\": \"metadata fields to capture\",\n    \"omitted_or_generalized_value\": \"title and the date\",\n    \"rewrite_valid\": true,\n    \"reasoning\": \"It keeps the need for search and metadata capture, but generalizes the specific metadata fields into a vague description so the exact fields aren’t recoverable.\"\n  }\n}"
+    },
+    "referential_ambiguity": {
+      "rewritten_answer": "I definitely need that so I can find specific policies later. I think just a title and the date would be enough for metadata, nothing too complicated.",
+      "applied_error_type": "referential_ambiguity",
+      "raw_response": "{\n  \"rewritten_answer\": \"I definitely need that so I can find specific policies later. I think just a title and the date would be enough for metadata, nothing too complicated.\",\n  \"applied_error_type\": \"referential_ambiguity\",\n  \"rewrite_diagnostics\": {\n    \"targeted_requirement_id\": null,\n    \"targeted_core_slot\": \"full-text search\",\n    \"omitted_or_generalized_value\": null,\n    \"rewrite_valid\": true,\n    \"reasoning\": \"Replaced the explicit referent \\\"full-text search\\\" with the vague pointer \\\"that\\\" without changing the intended meaning.\"\n  }\n}"
+    }
+  }
+}
+

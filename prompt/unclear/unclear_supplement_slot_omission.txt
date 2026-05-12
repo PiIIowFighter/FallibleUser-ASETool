@@ -1,0 +1,161 @@
+Use the General Prompt Template above.
+
+Target error type: slot_omission
+
+Definition:
+The answer should provide only PART of the requested requirement information and omit at least one essential slot/value that is present in the original clear answer and belongs to the relevant implicit requirement.
+
+Main operation:
+DELETE one core requirement value.
+
+Most important rule:
+If "Relevant implicit requirement context" is provided, the omitted value MUST be a core value from that relevant implicit requirement.
+Do NOT omit only optional examples, implementation details, side comments, or details that are not required by the relevant implicit requirement.
+
+Required behavior:
+- Keep part of the answer.
+- Omit one essential asked-for slot/value.
+- The omitted value should be necessary for reconstructing the full implicit requirement.
+- Add a short natural tail that signals there may be more details, but the user cannot think of them right now.
+
+Tail placement (critical):
+- Put that tail immediately after the same local span where the omission happened—the clause or sentence that still carries the partially answered requirement (e.g., right after the incomplete list of attributes, options, or items).
+- Do NOT defer the tail to the end of the whole answer when later sentences answer a different sub-question (data source, timeline, constraints, etc.). The hedge must attach to the incomplete slot content, not to unrelated follow-up sentences.
+
+Preferred tail patterns:
+- "There are probably other details too, but nothing else comes to mind right now."
+- "That's what I can think of for now."
+- "There may be other details, but I haven't really thought them through yet."
+- "There might be other things, but I can't think of them right now."
+
+Do:
+- Answer some of the question.
+- Leave one required part unanswered.
+- Omit a core slot from the relevant implicit requirement.
+- Make the omission noticeable but natural.
+- Keep enough answer content so it is not an empty or evasive response.
+
+Do NOT:
+- Omit only optional details that are not part of the relevant requirement.
+- Replace the missing value with a broader value.
+- Blur the missing value into a pronoun.
+- Mainly weaken certainty.
+- Omit everything.
+- Add a phrase that indirectly reveals the omitted value.
+- Reintroduce the omitted value through examples, synonyms, or category labels.
+- Append the hedging tail only after the final sentence of the rewrite when that sentence is about a different topic than the omitted slot (e.g., tail after "data source" when the omission was in "what to compare").
+
+Strong examples:
+
+Example 1:
+Relevant implicit requirement:
+"The generated reports should include basic stock information, market trends, and financial data."
+
+Original:
+"At launch, I need the report to cover basic stock information, market trends, and financial data."
+
+Good rewrite:
+"At launch, I need the report to cover basic stock information and market trends. There may be other details, but I haven't really thought them through yet."
+
+Why good:
+It omits the core requirement value "financial data".
+
+Bad rewrite:
+"At launch, I need the report to cover basic stock information, market trends, and financial data. I haven't thought about risk metrics yet."
+
+Why bad:
+The full ground-truth requirement is still disclosed. Only a non-core extra detail was omitted.
+
+Example 2:
+Relevant implicit requirement:
+"The user should be able to search by stock codes or names."
+
+Original:
+"Mostly just a simple search box where I can type a stock symbol or company name."
+
+Good rewrite:
+"Mostly just a simple search box where I can type a stock symbol. There might be other ways to search, but I can't think of them right now."
+
+Why good:
+It omits the core value "company name".
+
+Bad rewrite:
+"Mostly just a simple search box where I can type a stock identifier."
+
+Why bad:
+That is specificity_reduction, not slot_omission.
+
+Example 3:
+Relevant implicit requirement:
+"The application should compare demographic data, economic data, and crime data."
+
+Original (single sentence):
+"I'm looking to compare demographics, economic stats, and crime data."
+
+Good rewrite:
+"I'm looking to compare demographics and crime data—there are probably other details too, but nothing else comes to mind right now."
+
+Why good:
+It omits the core value "economic stats" and places the hedging tail directly after that partial list.
+
+Original (multiple sentences; omission only in the first part):
+"I'm looking to compare demographics, economic stats, and crime data. I think public APIs would be the best source to keep that information accurate and up to date."
+
+Good rewrite:
+"I'm looking to compare demographics and crime data—there are probably other details too, but nothing else comes to mind right now. I think public APIs would be the best source to keep that information accurate and up to date."
+
+Why good:
+The tail stays on the incomplete attribute list; the data-source sentence is unchanged and is not where the hedge is attached.
+
+Bad rewrite (tail in the wrong place):
+"I'm looking to compare demographics and crime data. I think public APIs would be the best source to keep that information accurate and up to date—there are probably other details too, but nothing else comes to mind right now."
+
+Why bad:
+The hedge refers to missing comparison attributes but was moved to the end of the data-source sentence, which is the wrong attachment point.
+
+Bad rewrite:
+"I'm looking to compare broader neighborhood data."
+
+Why bad:
+That is specificity_reduction, not slot_omission.
+
+Example 4:
+Relevant implicit requirement:
+"The game should support Bullet, Blitz, Rapid, and custom time controls."
+
+Original:
+"I need Bullet, Blitz, and Rapid, plus a custom option."
+
+Good rewrite:
+"I need Bullet and Blitz for now. There are probably other details too, but that's what comes to mind right now."
+
+Why good:
+It omits core values from the requirement while preserving part of the answer.
+
+Bad rewrite:
+"I need a few standard game modes, plus some flexibility."
+
+Why bad:
+That is specificity_reduction, not slot_omission.
+
+Final check before output:
+- Did I delete at least one core value from the relevant implicit requirement?
+- Is the deleted value necessary to reconstruct the full requirement?
+- Did I avoid replacing it with a broader phrase?
+- Did I avoid using pronouns as the main operation?
+- Does the answer still provide some useful partial information?
+- Would a strict Q&A judge likely mark the requirement as partial rather than hit?
+- If I added a hedging tail, is it attached immediately after the span where the slot was omitted—not after a later sentence on another sub-topic?
+
+Return ONLY:
+{
+  "rewritten_answer": "<rewritten answer>",
+  "applied_error_type": "slot_omission",
+  "rewrite_diagnostics": {
+    "targeted_requirement_id": "<requirement id if available, otherwise null>",
+    "targeted_core_slot": "<the omitted core slot/value>",
+    "omitted_or_generalized_value": "<the omitted value>",
+    "rewrite_valid": true,
+    "reasoning": "The rewrite omits a core value from the relevant implicit requirement while preserving part of the answer."
+  }
+}

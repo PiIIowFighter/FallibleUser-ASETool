@@ -1,0 +1,197 @@
+{
+  "data_path": "tool\\datasets\\requirements_elicitation__reqelicitgym\\test_fallible_sample_dfs_init_ctx_gate_medium.json",
+  "config": {
+    "interviewer_model": "gpt-4o-mini",
+    "judge_model": "gpt-4o-mini",
+    "user_model": "gpt-4o-mini",
+    "user_answer_quality": "high",
+    "unclear_injection_enabled": true,
+    "unclear_error_level": "medium",
+    "max_steps": 3
+  },
+  "overall_evaluation": {
+    "total_test_samples": 3,
+    "total_hidden_requirements": 16,
+    "total_elicited": 0,
+    "average_elicitation_ratio": 0.0,
+    "average_tkqr": 0.0,
+    "average_ora": 0.5005531347669072,
+    "variance_elicitation_ratio": 0.0,
+    "variance_tkqr": 0.0,
+    "variance_ora": 0.015325066183830215,
+    "average_token_cost": 0.0,
+    "variance_token_cost": 0.0,
+    "elicitation_ratio_from_totals": 0.0,
+    "action_type_effectiveness": {
+      "probe": {
+        "total": 9,
+        "effective": 0,
+        "effectiveness_ratio": 0.0
+      }
+    },
+    "aspect_type_elicitation": {
+      "Interaction": {
+        "total": 3,
+        "elicited": 0,
+        "elicitation_ratio": 0.0
+      },
+      "Content": {
+        "total": 7,
+        "elicited": 0,
+        "elicitation_ratio": 0.0
+      },
+      "Style": {
+        "total": 6,
+        "elicited": 0,
+        "elicitation_ratio": 0.0
+      }
+    },
+    "application_type_statistics": {
+      "Project Management Tools": {
+        "num_tasks": 1,
+        "average_elicitation_ratio": 0.0,
+        "variance_elicitation_ratio": 0.0,
+        "average_tkqr": 0.0,
+        "variance_tkqr": 0.0,
+        "average_ora": 0.33914929209203315,
+        "variance_ora": 0.0
+      },
+      "Company Brochure Sites": {
+        "num_tasks": 1,
+        "average_elicitation_ratio": 0.0,
+        "variance_elicitation_ratio": 0.0,
+        "average_tkqr": 0.0,
+        "variance_tkqr": 0.0,
+        "average_ora": 0.6421671991447901,
+        "variance_ora": 0.0
+      },
+      "Analytics Platforms/Dashboards": {
+        "num_tasks": 1,
+        "average_elicitation_ratio": 0.0,
+        "variance_elicitation_ratio": 0.0,
+        "average_tkqr": 0.0,
+        "variance_tkqr": 0.0,
+        "average_ora": 0.5005531347669072,
+        "variance_ora": 0.0
+      }
+    }
+  },
+  "task_results": [
+    {
+      "task_id": "task_0",
+      "total_requirements": 7,
+      "total_elicited": 0,
+      "elicitation_ratio": 0.0,
+      "tkqr": 0.0,
+      "ora": 0.33914929209203315,
+      "num_rounds": 3,
+      "optimal_rounds": 8,
+      "token_cost": 0,
+      "action_type_effectiveness": {
+        "probe": {
+          "total": 3,
+          "effective": 0,
+          "effectiveness_ratio": 0.0
+        }
+      },
+      "aspect_type_elicitation": {
+        "Interaction": {
+          "total": 2,
+          "elicited": 0,
+          "elicitation_ratio": 0.0
+        },
+        "Content": {
+          "total": 3,
+          "elicited": 0,
+          "elicitation_ratio": 0.0
+        },
+        "Style": {
+          "total": 2,
+          "elicited": 0,
+          "elicitation_ratio": 0.0
+        }
+      }
+    },
+    {
+      "task_id": "task_1",
+      "total_requirements": 4,
+      "total_elicited": 0,
+      "elicitation_ratio": 0.0,
+      "tkqr": 0.0,
+      "ora": 0.6421671991447901,
+      "num_rounds": 3,
+      "optimal_rounds": 5,
+      "token_cost": 0,
+      "action_type_effectiveness": {
+        "probe": {
+          "total": 3,
+          "effective": 0,
+          "effectiveness_ratio": 0.0
+        }
+      },
+      "aspect_type_elicitation": {
+        "Interaction": {
+          "total": 1,
+          "elicited": 0,
+          "elicitation_ratio": 0.0
+        },
+        "Content": {
+          "total": 1,
+          "elicited": 0,
+          "elicitation_ratio": 0.0
+        },
+        "Style": {
+          "total": 2,
+          "elicited": 0,
+          "elicitation_ratio": 0.0
+        }
+      }
+    },
+    {
+      "task_id": "task_2",
+      "total_requirements": 5,
+      "total_elicited": 0,
+      "elicitation_ratio": 0.0,
+      "tkqr": 0.0,
+      "ora": 0.5005531347669072,
+      "num_rounds": 3,
+      "optimal_rounds": 6,
+      "token_cost": 0,
+      "action_type_effectiveness": {
+        "probe": {
+          "total": 3,
+          "effective": 0,
+          "effectiveness_ratio": 0.0
+        }
+      },
+      "aspect_type_elicitation": {
+        "Interaction": {
+          "total": 0,
+          "elicited": 0,
+          "elicitation_ratio": 0.0
+        },
+        "Content": {
+          "total": 3,
+          "elicited": 0,
+          "elicitation_ratio": 0.0
+        },
+        "Style": {
+          "total": 2,
+          "elicited": 0,
+          "elicitation_ratio": 0.0
+        }
+      }
+    }
+  ],
+  "fallible_rewrite_summary": {
+    "rewrite_back_count": 0,
+    "unclear_error_type_counts": {
+      "slot_omission": 1,
+      "specificity_reduction": 1,
+      "referential_ambiguity": 2
+    }
+  },
+  "task_type": "requirements_elicitation__reqelicitgym",
+  "task_type_display_name": "Requirements elicitation (ReqElicitGym)",
+  "task_type_display_name_en": "Requirements elicitation (ReqElicitGym)"
+}

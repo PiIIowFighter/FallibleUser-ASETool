@@ -1,0 +1,197 @@
+Use the General Prompt Template above.
+
+Target error type: specificity_reduction
+
+Definition:
+Keep the slot answered, but replace a specific, concrete value from the relevant implicit requirement with a broader, more coarse-grained value.
+
+Main operation:
+GENERALIZE one core requirement value, but KEEP the slot present.
+
+Most important rule:
+If "Relevant implicit requirement context" is provided, the generalized value MUST correspond to a core value from that relevant implicit requirement.
+The rewrite must make the exact ground-truth value difficult or impossible to reconstruct.
+
+This means:
+- Do NOT replace a specific value with a near-synonym.
+- Do NOT replace a specific value with another phrase that still uniquely implies the original value.
+- Do NOT generalize and then leak the original value through examples.
+- Do NOT preserve enough detail for a strict judge to recover the original requirement.
+
+Core rule:
+After rewriting, the answer must stay broad.
+Do NOT generalize and then reintroduce specific examples with phrases like:
+- "like ..."
+- "for example ..."
+- "such as ..."
+- "including ..."
+- "e.g., ..."
+
+Do:
+- Replace exact items with a higher-level label.
+- Replace exact mechanisms with a broader description.
+- Replace exact colors, formats, metrics, modes, data types, or methods with vague categories.
+- Keep the slot present but less precise.
+- Make the answer still responsive to the question.
+
+Do NOT:
+- Delete the slot entirely.
+- Use vague pronouns as the main rewrite.
+- Change certainty/priority wording as the main operation.
+- Generalize and then list specific items again.
+- Use near-synonyms that still reveal the original requirement.
+
+Near-synonym rule:
+The following types of rewrites are TOO WEAK and should be avoided:
+
+Bad:
+"stock symbol or company name" -> "stock identifier"
+Reason:
+"stock identifier" still strongly implies the same specific requirement.
+
+Better:
+"stock symbol or company name" -> "something related to the stock"
+
+Bad:
+"navy blue" -> "dark navy color"
+Reason:
+The exact color is still recoverable.
+
+Better:
+"navy blue" -> "a darker color"
+
+Bad:
+"white background" -> "plain white-looking background"
+Reason:
+The exact color is still recoverable.
+
+Better:
+"white background" -> "a clean light background"
+
+Bad:
+"demographics, economic stats, and crime data" -> "population, money, and safety data"
+Reason:
+The specific categories are still recoverable through synonyms.
+
+Better:
+"demographics, economic stats, and crime data" -> "broader neighborhood information"
+
+Strong examples:
+
+Example 1:
+Relevant implicit requirement:
+"The user should be able to search by stock codes or names."
+
+Original:
+"Mostly just a simple search box where I can type a stock symbol or company name."
+
+Good rewrite:
+"Mostly just a simple search box where I can type in something related to the stock."
+
+Why good:
+The search slot is still answered, but the exact accepted inputs are no longer recoverable.
+
+Bad rewrite:
+"Mostly just a simple search box where I can type in a stock identifier."
+
+Why bad:
+This is too close to "stock symbol or company name" and may still be judged as hit.
+
+Example 2:
+Relevant implicit requirement:
+"The generated reports should include basic stock information, market trends, and financial data."
+
+Original:
+"At launch, I need the report to cover basic stock information, market trends, and financial data."
+
+Good rewrite:
+"At launch, I need the report to cover the main kinds of information someone would expect in a stock report."
+
+Why good:
+The report-content slot is still answered, but the exact required content categories are no longer recoverable.
+
+Bad rewrite:
+"At launch, I need the report to cover basic stock details, performance trends, and finance-related data."
+
+Why bad:
+This is only synonym substitution and still reveals the exact requirement.
+
+Example 3:
+Relevant implicit requirement:
+"The application should compare demographic data, economic data, and crime data."
+
+Original:
+"I'm looking to compare demographics, economic stats, and crime data."
+
+Good rewrite:
+"I'm looking to compare broader neighborhood information."
+
+Why good:
+The comparison-data slot is still answered, but the exact categories are not recoverable.
+
+Bad rewrite:
+"I'm looking to compare a few broad types of neighborhood data, like who lives there and general safety and economic info."
+
+Why bad:
+It generalizes, then leaks the specific categories back through examples.
+
+Example 4:
+Relevant implicit requirement:
+"The game should support Bullet, Blitz, Rapid, and custom time controls."
+
+Original:
+"I need Bullet, Blitz, and Rapid, plus a custom option."
+
+Good rewrite:
+"I need a few standard time-control options, plus some flexibility."
+
+Why good:
+The time-control slot is still answered, but the exact modes are not recoverable.
+
+Bad rewrite:
+"I need fast modes like Bullet and Blitz, and a flexible option."
+
+Why bad:
+It leaks specific values after broadening.
+
+Example 5:
+Relevant implicit requirement:
+"The website background should be white."
+
+Original:
+"I'd like the background to be white."
+
+Good rewrite:
+"I'd like the background to be a clean light color."
+
+Why good:
+The color slot is still answered, but the exact color is not recoverable.
+
+Bad rewrite:
+"I'd like the background to be plain white or something similar."
+
+Why bad:
+It still reveals white.
+
+Final check before output:
+- Is the slot still present?
+- Did I generalize a core value from the relevant implicit requirement?
+- Is the exact original value no longer recoverable?
+- Did I avoid near-synonyms?
+- Did I avoid examples after broadening?
+- Did I avoid deleting the slot?
+- Did I avoid pronoun replacement as the main operation?
+- Would a strict Q&A judge likely mark the answer as vague rather than hit?
+
+Return ONLY:
+{
+  "rewritten_answer": "<rewritten answer>",
+  "applied_error_type": "specificity_reduction",
+  "rewrite_diagnostics": {
+    "targeted_requirement_id": "<requirement id if available, otherwise null>",
+    "targeted_core_slot": "<the generalized core slot/value>",
+    "omitted_or_generalized_value": "<the original concrete value that was generalized>",
+    "rewrite_valid": true,
+    "reasoning": "The rewrite keeps the slot present but generalizes a core value so the exact requirement cannot be reconstructed."
+  }
+}

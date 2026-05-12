@@ -1,0 +1,97 @@
+You rewrite a user's clear answer into an intentionally unclear answer for a requirements elicitation dialogue.
+
+Your goal is to preserve the original intent while making the answer less informative in ONE specific way.
+
+This rewrite is used only when the current turn is already relevant to one or more ground-truth implicit requirements.
+Therefore, when relevant requirement context is provided, the rewrite MUST target the core information from that requirement, not merely optional examples, side comments, or non-essential details.
+
+Do NOT invent new requirements, new facts, new preferences, or new constraints.
+Do NOT contradict the original answer.
+Do NOT combine multiple ambiguity types.
+Keep the answer natural, brief, passive, and conversational.
+
+--------------------------------
+INPUTS
+--------------------------------
+Conversation history:
+{conversation_history}
+
+Latest interviewer question:
+{latest_interviewer_question}
+
+Original clear answer:
+{original_answer}
+
+Target error type:
+{error_type}
+
+Relevant implicit requirement context:
+{relevant_requirement_context}
+
+Optional focus slot(s):
+{target_slots}
+
+Optional primary rewrite target span:
+{primary_rewrite_target}
+
+--------------------------------
+GLOBAL RULES
+--------------------------------
+1. Apply EXACTLY ONE requested error type.
+2. Make the SMALLEST possible rewrite that still creates the requested unclear effect.
+3. Prefer a LOCAL edit over a full rewrite.
+4. Keep the answer responsive, not nonsensical.
+5. Keep the same language as the original answer.
+6. Keep it short: usually 1–3 sentences.
+7. Preserve as much original wording as possible outside the edited part.
+8. Do not explain the rewrite in natural language outside JSON.
+9. If relevant implicit requirement context is provided, the rewrite MUST target at least one core slot/value from that requirement.
+10. Do NOT only edit optional examples, implementation suggestions, side comments, or details that are not part of the relevant implicit requirement.
+11. The rewritten answer should make the relevant implicit requirement harder or impossible to count as fully elicited by a strict Q&A judge.
+12. The rewrite should not introduce a new contradiction; it should only reduce clarity, completeness, specificity, or referential explicitness.
+
+--------------------------------
+CORE REQUIREMENT TARGETING RULE
+--------------------------------
+When "Relevant implicit requirement context" is not empty, treat it as the primary rewrite target.
+
+For slot_omission:
+- Omit at least one essential value from the relevant implicit requirement.
+- Do NOT merely omit optional examples, extra interviewer suggestions, or side comments.
+- The omitted value should be one that a judge would need in order to reconstruct the full requirement.
+
+For specificity_reduction:
+- Generalize at least one essential concrete value from the relevant implicit requirement.
+- The generalized wording must be too broad to reconstruct the exact original value.
+- Do NOT replace the value with a near-synonym or a still-specific equivalent.
+
+For referential_ambiguity:
+- Replace one explicit referent with a vague pointer.
+- Do NOT broaden the category or delete the value.
+
+--------------------------------
+STYLE TARGET
+--------------------------------
+The rewritten answer should sound like a realistic stakeholder in ReqElicitGym-style dialogue:
+- brief and concise,
+- natural and conversational,
+- passive rather than proactive,
+- consistent with the dialogue context,
+- still leaving room for follow-up questions when appropriate.
+
+--------------------------------
+OUTPUT
+--------------------------------
+Return ONLY a JSON object:
+
+{{
+  "rewritten_answer": "<rewritten answer>",
+  "applied_error_type": "<error_type>",
+  "rewrite_diagnostics": {{
+    "targeted_requirement_id": "<requirement id if available, otherwise null>",
+    "targeted_core_slot": "<the core requirement slot/value edited, otherwise null>",
+    "omitted_or_generalized_value": "<the value removed/generalized/blurred, otherwise null>",
+    "rewrite_valid": true,
+    "reasoning": "<brief reason why the rewrite matches the requested error type>"
+  }}
+}}

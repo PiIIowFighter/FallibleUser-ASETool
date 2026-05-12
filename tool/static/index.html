@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FallibleUser Tool</title>
+  <link rel="stylesheet" href="/static/styles.css?v=40" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1 data-i18n="appTitle">FallibleUser Tool</h1>
+      </div>
+      <button type="button" class="nav-btn active" data-panel="run" data-i18n="navRun">Run Evaluation</button>
+      <button type="button" class="nav-btn" data-panel="rewrite" data-i18n="navRewriteExample">Rewrite Example</button>
+      <button type="button" class="nav-btn" data-panel="data" data-i18n="navData">Results</button>
+      <div class="sidebar-footer">
+        <button type="button" class="settings-gear" id="openSettings" data-i18n="settings">Settings</button>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="panel-stage">
+        <section class="panel active" id="panel-run">
+          <div class="run-grid">
+            <div class="run-col run-col--config scroll-y">
+              <div class="card" id="cardTaskType">
+                <h2 data-i18n="taskTypeCardTitle">Task type</h2>
+                <div class="form-grid form-grid--tight">
+                  <div>
+                    <label data-i18n="taskType">Task type</label>
+                    <select id="f_task_type"></select>
+                  </div>
+                </div>
+                <p class="form-error" id="taskTypeErr" role="alert"></p>
+              </div>
+              <div class="card">
+                <h2 data-i18n="cardExperiment">Run settings</h2>
+                <div class="run-settings-dataset-row">
+                  <div class="run-settings-dataset-field">
+                    <label data-i18n="dataset">Dataset</label>
+                    <div class="dataset-select-with-remove">
+                      <select id="f_dataset"></select>
+                      <button
+                        type="button"
+                        class="dataset-picker-remove"
+                        id="btnDeleteDataset"
+                        data-i18n-aria-label="datasetRemoveAria"
+                        data-i18n-title="datasetRemoveAria"
+                        disabled
+                      >
+                        ×
+                      </button>
+                    </div>
+                  </div>
+                  <div class="run-settings-upload row-actions row-actions--tight">
+                    <input
+                      type="file"
+                      id="f_dataset_file"
+                      class="dataset-file-input-hidden"
+                      accept=".json,application/json"
+                      data-i18n-aria-label="chooseDatasetFile"
+                      tabindex="-1"
+                    />
+                    <button type="button" class="secondary" id="btnPickDatasetFile" data-i18n="chooseDatasetFile">Choose file</button>
+                    <span class="dataset-file-picked-name" id="datasetFilePickedName">No file chosen</span>
+                    <button type="button" class="secondary" id="btnUploadDataset" data-i18n="upload">Upload</button>
+                  </div>
+                </div>
+                <p class="form-error" id="datasetErr" role="alert"></p>
+                <div class="api-config-row row-actions row-actions--tight">
+                  <button type="button" class="secondary" id="btnOpenApiConfig" data-i18n="apiConfigOpen">api configuration</button>
+                  <span class="api-config-status" id="apiConfigStatus" aria-live="polite"></span>
+                </div>
+                <div class="row-actions row-actions--tight">
+                  <button type="button" class="secondary" id="btnOpenAdvancedRun" data-i18n="advancedRunSettings">Advanced run settings</button>
+                </div>
+              </div>
+              <div class="card">
+                <h2 data-i18n="cardFallible">Fallible User</h2>
+                <div class="toggle">
+                  <input type="checkbox" id="f_unclear_on" checked />
+                  <label for="f_unclear_on" data-i18n="unclearOn">Unclear injection</label>
+                </div>
+                <div class="form-grid form-grid--tight fallible-lvl-row">
+                  <div>
+                    <label data-i18n="unclearLevel">Level</label>
+                    <div class="fallible-lvl-controls">
+                      <div class="fallible-lvl-controls-select">
+                        <select id="f_unclear_lvl"></select>
+                      </div>
+                      <button type="button" class="btn-fallible-new" id="btnOpenFallibleCustom" data-i18n="fallibleNewPreset">new</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-actions row-actions--tight hidden" id="fallibleDeleteRow">
+                  <button type="button" class="secondary" id="btnDeleteCustomPreset" data-i18n="deleteCustomPreset">Delete preset</button>
+                </div>
+                <p class="form-error" id="fallibleErr" role="alert"></p>
+              </div>
+              <div class="card card--stretch">
+                <h2 class="h2-aux" data-i18n="runSectionTitle">Run &amp; status</h2>
+                <div class="row-actions action-bar action-bar--run">
+                  <button type="button" class="primary" id="btnStartRun" data-i18n="startRun">Start run</button>
+                  <button type="button" class="secondary" id="btnStopRun" data-i18n="stopRun" disabled>Stop</button>
+                </div>
+                <p class="job-line"><span data-i18n="jobId">Job</span>: <code id="runJobId">—</code> · <span data-i18n="status">Status</span>: <span class="status-badge" id="runJobStatus">—</span></p>
+              </div>
+            </div>
+
+            <div class="run-col run-col--log">
+              <div class="card card--log">
+                <h2 class="h2-aux" data-i18n="logSectionTitle">Job log</h2>
+                <div class="log-box log-box--fill" id="runLogs"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-rewrite">
+          <div class="card card--panel">
+            <h2 data-i18n="rewriteExample">Rewrite example</h2>
+            <div class="api-config-row row-actions row-actions--tight">
+              <button type="button" class="secondary" id="btnOpenRewriteApiConfig" data-i18n="rewriteApiConfigOpen">api configuration</button>
+              <span class="api-config-status" id="rewriteApiConfigStatus" aria-live="polite"></span>
+            </div>
+            <div class="form-grid form-grid--tight">
+              <div>
+                <label data-i18n="errorTypeLabel">Error type</label>
+                <select id="rw_error" class="rewrite-io-box">
+                  <option value="slot_omission">slot_omission</option>
+                  <option value="specificity_reduction">specificity_reduction</option>
+                  <option value="referential_ambiguity">referential_ambiguity</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid form-grid--tight">
+              <div style="grid-column: 1 / -1;"><label data-i18n="systemQuestion">System question</label><textarea id="rw_question" class="rewrite-io-box" rows="4"></textarea></div>
+              <div style="grid-column: 1 / -1;"><label data-i18n="oracleUserAnswer">Oracle user answer</label><textarea id="rw_oracle" class="rewrite-io-box" rows="5"></textarea></div>
+            </div>
+            <div class="row-actions row-actions--tight">
+              <button type="button" class="primary" id="btnRewriteGo" data-i18n="generateRewrite">Generate</button>
+              <button type="button" class="secondary" id="btnRewriteLoadExample" data-i18n="loadRewriteDemo">Load demo Q &amp; answer</button>
+            </div>
+            <p class="form-error" id="rewriteErr"></p>
+            <h3 class="rewrite-section-title" data-i18n="fallibleUserAnswerOut">Fallible answer</h3>
+            <div class="rewrite-io-box rewrite-out-answer" id="rw_out_answer"></div>
+            <p class="rewrite-io-box rewrite-out-strict" id="rw_out_strict"></p>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-data">
+          <div class="card card--panel data-view-card">
+            <div class="form-grid form-grid--tight data-filter-row">
+              <div>
+                <label data-i18n="dataTaskFilter">Task type filter</label>
+                <select id="f_data_task_type"></select>
+              </div>
+              <div class="data-filter-actions">
+                <button type="button" class="secondary" id="btnLoadDataResults" data-i18n="refreshResultLists">Refresh file lists</button>
+              </div>
+            </div>
+            <div class="data-split-root" id="dataSplitRoot">
+              <div class="data-split-top">
+                <h3 class="data-section-title" data-i18n="dataMetricsSection">Metrics</h3>
+                <div class="panel-toolbar panel-toolbar--metrics-file panel-toolbar--results-row">
+                  <div class="metrics-toolbar-lead">
+                    <select id="selMetrics" class="select-flex"></select>
+                  </div>
+                  <div id="metricsShowFullWrap" class="metrics-show-full-wrap hidden">
+                    <label class="results-toolbar__label" for="metricsShowFullCb">
+                      <input type="checkbox" id="metricsShowFullCb" />
+                      <span data-i18n="resultsShowFullMetrics">show full</span>
+                    </label>
+                  </div>
+                </div>
+                <div id="metricsBody" class="panel-body panel-body--data panel-body--data-metrics scroll-y"></div>
+              </div>
+              <div
+                class="data-pane-divider"
+                id="dataMetricsConvDivider"
+                role="separator"
+                aria-orientation="horizontal"
+                tabindex="0"
+                data-i18n-aria-label="dataPaneDividerAria"
+                data-i18n-title="dataPaneDividerTitle"
+              ></div>
+              <div class="data-split-bottom">
+                <h3 class="data-section-title" data-i18n="dataConvSection">Conversations</h3>
+                <div class="panel-toolbar panel-toolbar--conv panel-toolbar--results-row">
+                  <div class="conv-toolbar-lead">
+                    <select id="selConvFile" class="select-flex select-conv-file"></select>
+                    <select id="selTask" class="select-flex select-task"></select>
+                  </div>
+                  <div id="convShowFullWrap" class="metrics-show-full-wrap hidden">
+                    <label class="results-toolbar__label" for="convShowFullCb">
+                      <input type="checkbox" id="convShowFullCb" />
+                      <span data-i18n="resultsShowFullMetrics">show full</span>
+                    </label>
+                  </div>
+                </div>
+                <div id="convBody" class="panel-body panel-body--data panel-body--data-conv scroll-y"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="modalRewriteApiConfig" aria-hidden="true">
+    <div class="modal-inner modal-inner--wide">
+      <div class="modal-header">
+        <h2 data-i18n="rewriteApiConfigTitle">Rewrite: API &amp; generation</h2>
+        <button type="button" class="modal-close" id="btnRewriteApiCloseX" data-i18n-aria-label="close">×</button>
+      </div>
+      <div class="form-grid form-grid--tight">
+        <div><label data-i18n="apiKey">API Key</label><input type="password" id="rw_cfg_api_key" autocomplete="off" /></div>
+        <div><label data-i18n="baseUrl">Base URL</label><input type="text" id="rw_cfg_base_url" /></div>
+        <div class="adv-model-row">
+          <label data-i18n="userModel">User model</label>
+          <div class="adv-model-inline">
+            <input type="text" id="rw_cfg_model" />
+            <button type="button" class="secondary" id="btnRwTestApi" data-i18n="testApi">Test API</button>
+            <span class="muted test-api-result" id="testApiResultRw"></span>
+          </div>
+        </div>
+        <div><label data-i18n="tempUser">User temp</label><input type="number" id="rw_cfg_utemp" step="0.1" value="0.2" /></div>
+        <div><label data-i18n="maxTokens">max_tokens</label><input type="number" id="rw_cfg_maxtok" value="1024" /></div>
+        <div><label data-i18n="timeout">timeout (s)</label><input type="number" id="rw_cfg_timeout" value="120" /></div>
+      </div>
+      <p class="modal-save-feedback" id="rewriteApiSaveFeedback" aria-live="polite"></p>
+      <div class="row-actions row-actions--tight">
+        <button type="button" class="primary" id="btnRewriteApiSave" data-i18n="rewriteSaveBrowser">Save</button>
+        <button type="button" class="secondary" id="btnRewriteApiClose" data-i18n="close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalApiConfig" aria-hidden="true">
+    <div class="modal-inner modal-inner--wide">
+      <div class="modal-header">
+        <h2 data-i18n="apiConfigTitle">API configuration</h2>
+        <button type="button" class="modal-close" id="btnApiCloseX" data-i18n-aria-label="close">×</button>
+      </div>
+      <div id="advCredMount" class="adv-cred-mount"></div>
+      <p class="modal-save-feedback" id="apiSaveFeedback" aria-live="polite"></p>
+      <div class="row-actions">
+        <button type="button" class="primary" id="btnApiSaveDisk" data-i18n="saveGuiConfigDisk">Save to disk</button>
+        <button type="button" class="secondary" id="btnApiClose" data-i18n="close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalAdvancedRun" aria-hidden="true">
+    <div class="modal-inner modal-inner--wide">
+      <div class="modal-header">
+        <h2 data-i18n="advancedRunSettings">Advanced run settings</h2>
+        <button type="button" class="modal-close" id="btnAdvCloseX" data-i18n-aria-label="close">×</button>
+      </div>
+      <h3 class="h3-sub" data-i18n="advSampleSectionTitle">Sampling</h3>
+      <div class="form-grid form-grid--tight adv-sample-grid">
+        <div class="adv-sample-block">
+          <label for="f_sample_n" data-i18n="samplePreset">Sample</label>
+          <input type="text" id="f_sample_n" value="20" inputmode="numeric" autocomplete="off" />
+          <div class="adv-sample-presets" role="group">
+            <button type="button" class="secondary sample-preset-btn" data-sample-preset="1">1</button>
+            <button type="button" class="secondary sample-preset-btn" data-sample-preset="3">3</button>
+            <button type="button" class="secondary sample-preset-btn" data-sample-preset="20">20</button>
+            <button type="button" class="secondary sample-preset-btn" data-sample-preset="full" data-i18n="sampleAll">all</button>
+          </div>
+          <input type="checkbox" id="f_sample_full" class="hidden" tabindex="-1" aria-hidden="true" />
+        </div>
+        <div>
+          <label for="f_seed_sampling" data-i18n="sampleSeedLabel">Sample seed</label>
+          <input type="number" id="f_seed_sampling" value="42" step="1" />
+        </div>
+      </div>
+      <h3 class="h3-sub" data-i18n="advancedParamsTitle">Other parameters</h3>
+      <div class="form-grid form-grid--tight">
+        <div><label data-i18n="maxSteps">Max steps</label><input type="number" id="f_maxsteps" value="20" step="1" /></div>
+        <div><label data-i18n="seedFallibleLabel">Fallible seed</label><input type="number" id="f_seed_fallible" value="42" step="1" /></div>
+        <div id="wrap_run_temp_interviewer">
+          <label data-i18n="tempInterviewer">Interviewer temp</label>
+          <input type="number" id="f_temp" step="0.1" value="0" />
+        </div>
+        <div id="wrap_run_temp_judge">
+          <label data-i18n="tempJudge">Judge temp</label>
+          <input type="number" id="f_jtemp" step="0.1" value="0" />
+        </div>
+        <div id="wrap_run_temp_user">
+          <label data-i18n="tempUser">User temp</label>
+          <input type="number" id="f_utemp" step="0.1" value="0.2" />
+        </div>
+        <div>
+          <label data-i18n="maxTokens">max_tokens</label>
+          <input type="number" id="f_maxtok" value="1024" />
+        </div>
+        <div>
+          <label data-i18n="timeout">timeout (s)</label>
+          <input type="number" id="f_timeout" value="120" />
+        </div>
+        <div id="adv_clarifygpt_block" class="hidden form-grid form-grid--tight" style="grid-column: 1 / -1;">
+          <h3 class="h3-sub" style="grid-column: 1 / -1;" data-i18n="clarifygptAdvSection">ClarifyGPT / MBPP</h3>
+          <div style="grid-column: 1 / -1;">
+            <label data-i18n="clarifygptInferenceKey">Inference type</label>
+            <input type="text" id="cg_inference_type" value="three_shot" />
+          </div>
+          <div><label><input type="checkbox" id="cg_regen_askcq" /> <span data-i18n="regenerateAskcq">Regenerate askcq</span></label></div>
+          <div><label><input type="checkbox" id="cg_oracle_llm" /> <span data-i18n="oracleFromLlm">Oracle answers from LLM</span></label></div>
+          <div><label><input type="checkbox" id="cg_no_synth" /> <span data-i18n="noSynthesize">Skip code synthesize</span></label></div>
+          <div style="grid-column: 1 / -1;">
+            <label data-i18n="mbppSourceJsonl">MBPP source jsonl path</label>
+            <input type="text" id="cg_mbpp_source" placeholder="" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label data-i18n="mbppPredictJsonl">Predict jsonl path</label>
+            <input type="text" id="cg_mbpp_predict" placeholder="" />
+          </div>
+          <div>
+            <label data-i18n="execTimeout">Exec timeout (MBPP)</label>
+            <input type="number" id="cg_exec_timeout" step="0.05" value="0.1" />
+          </div>
+          <div>
+            <label data-i18n="interviewerMaxTokens">Interviewer max_tokens</label>
+            <input type="number" id="cg_iv_maxtok" value="2048" />
+          </div>
+        </div>
+        <div id="adv_codeclarqa_block" class="hidden form-grid form-grid--tight" style="grid-column: 1 / -1;">
+          <h3 class="h3-sub" style="grid-column: 1 / -1;">CodeClarQA</h3>
+          <div>
+            <label><input type="checkbox" id="cc_codegen_eval" checked /> <span data-i18n="codeclarCodegenEval">LLM codegen + exact_match</span></label>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label data-i18n="codeclarPredictPath">Predictions path</label>
+            <input type="text" id="cc_predictions_path" placeholder="" />
+          </div>
+        </div>
+      </div>
+      <p class="modal-save-feedback" id="advSaveFeedback" aria-live="polite"></p>
+      <div class="row-actions">
+        <button type="button" class="primary" id="btnAdvSaveDisk" data-i18n="saveGuiConfigDisk">Save to disk</button>
+        <button type="button" class="secondary" id="btnAdvClose" data-i18n="close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalFallibleCustom" aria-hidden="true">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h2 data-i18n="fallibleCustomModalTitle">New custom preset</h2>
+        <button type="button" class="modal-close" id="btnFallibleCustomCloseX" data-i18n-aria-label="close">×</button>
+      </div>
+      <div class="form-grid form-grid--tight">
+        <div><label data-i18n="presetNameLabel">Preset name</label><input type="text" id="f_custom_preset_name" data-i18n-placeholder="customPresetNamePh" /></div>
+        <div><label data-i18n="pTrigger">p_trigger</label><input type="text" id="f_ptrig" placeholder="" /></div>
+        <div><label data-i18n="wSlot">slot_omission</label><input type="number" id="f_ws" step="0.001" /></div>
+        <div><label data-i18n="wSpec">specificity_reduction</label><input type="number" id="f_wsp" step="0.001" /></div>
+        <div><label data-i18n="wRef">referential_ambiguity</label><input type="number" id="f_wr" step="0.001" /></div>
+      </div>
+      <p class="form-error" id="fallibleModalErr" role="alert"></p>
+      <p class="modal-save-feedback" id="fallibleCustomSaveFeedback" aria-live="polite"></p>
+      <div class="row-actions">
+        <button type="button" class="primary" id="btnSaveCustomPreset" data-i18n="saveCustomPreset">Save</button>
+        <button type="button" class="secondary" id="btnCancelCustomEdit" data-i18n="cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalSettings" aria-hidden="true">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h2 data-i18n="settings">Settings</h2>
+        <button type="button" class="modal-close" id="btnSettingsCloseX" data-i18n-aria-label="close">×</button>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label data-i18n="appearance">Appearance</label>
+          <select id="set_appearance">
+            <option value="system" data-i18n="appearanceSystem">System</option>
+            <option value="light" data-i18n="appearanceLight">Light</option>
+            <option value="dark" data-i18n="appearanceDark">Dark</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="language">Language</label>
+          <select id="set_lang">
+            <option value="en" data-i18n="langOptionEn">English</option>
+            <option value="zh" data-i18n="langOptionZh">Chinese</option>
+          </select>
+        </div>
+      </div>
+      <p class="modal-save-feedback" id="settingsSaveFeedback" aria-live="polite"></p>
+      <div class="row-actions">
+        <button type="button" class="primary" id="btnSaveSettings" data-i18n="save">Save</button>
+        <button type="button" class="secondary" id="btnCloseSettings" data-i18n="close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalDatasetDelete" aria-hidden="true">
+    <div class="modal-inner modal-inner--confirm">
+      <div class="modal-header">
+        <h2 data-i18n="datasetDeleteModalTitle">Delete dataset</h2>
+        <button type="button" class="modal-close" id="btnDatasetDeleteCloseX" data-i18n-aria-label="close">×</button>
+      </div>
+      <p class="modal-confirm-text" data-i18n="datasetDeleteConfirm">Delete this dataset file from disk? This cannot be undone.</p>
+      <div class="row-actions row-actions--modal-confirm">
+        <button type="button" class="secondary" id="btnDatasetDeleteCancel" data-i18n="cancel">Cancel</button>
+        <button type="button" class="primary primary--danger" id="btnDatasetDeleteConfirm" data-i18n="datasetDeleteConfirmBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/i18n.js?v=33"></script>
+  <script src="/static/app.js?v=32"></script>
+</body>
+</html>

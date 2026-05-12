@@ -1,0 +1,42 @@
+[
+  {
+    "task_id": "sample_sort_key_fn",
+    "code_context": "def sort_by_value(items):\n    '''Sort a list of dicts by the numeric field 'score' descending.'''",
+    "clarifying_question": "When two items have the same score, should the sort be stable (preserve original order), and should missing 'score' keys be treated as zero or excluded?",
+    "oracle_answer": "Use a stable sort so ties keep their input order. If 'score' is missing, treat it as 0 rather than dropping the row.",
+    "required_slots": ["stable sort", "ties keep their input order", "missing", "treat it as 0"],
+    "intent": "sort dicts by score with tie-breaking and missing-key policy"
+  },
+  {
+    "task_id": "sample_csv_delimiter",
+    "code_context": "def guess_delimiter(path):\n    '''Guess whether a text file is comma- or tab-separated.'''",
+    "clarifying_question": "Should the detector only look at the first N lines, and should quoted commas inside fields be ignored when counting delimiters?",
+    "oracle_answer": "Scan only the first 2000 characters or first 50 lines, whichever is smaller. Ignore delimiters that appear inside double-quoted fields.",
+    "required_slots": ["first 2000 characters", "first 50 lines", "double-quoted fields"],
+    "intent": "heuristic CSV/TSV delimiter detection"
+  },
+  {
+    "task_id": "sample_path_join",
+    "code_context": "def normalize_path(parts):\n    '''Join path segments into a POSIX-style string.'''",
+    "clarifying_question": "Should empty segments be skipped, and should trailing slashes be removed except for the root?",
+    "oracle_answer": "Drop empty segments entirely. Remove trailing slashes unless the result is exactly '/'.",
+    "required_slots": ["Drop empty segments", "trailing slashes", "unless the result is exactly '/'"],
+    "intent": "POSIX path normalization"
+  },
+  {
+    "task_id": "sample_hash_rounding",
+    "code_context": "def bucket_key(x, n_buckets):\n    '''Map float x to an integer bucket index in [0, n_buckets).'''",
+    "clarifying_question": "Do you want linear scaling from min..max observed in the batch, or fixed bounds [0,1], and should the right edge be inclusive or exclusive?",
+    "oracle_answer": "Use fixed bounds [0, 1] clamping x before scaling. Buckets are half-open: index = min(floor(x * n_buckets), n_buckets - 1).",
+    "required_slots": ["[0, 1]", "clamping", "half-open", "n_buckets - 1"],
+    "intent": "float to bucket index"
+  },
+  {
+    "task_id": "sample_json_merge",
+    "code_context": "def deep_merge(a, b):\n    '''Deep-merge two JSON-serializable dicts.'''",
+    "clarifying_question": "When both values are dicts, merge recursively; but when keys collide with a list vs scalar, should lists be concatenated or should the later dict win?",
+    "oracle_answer": "Recursively merge nested dicts. If types disagree (list vs int vs dict), the value from `b` completely replaces the value from `a`—no list concatenation.",
+    "required_slots": ["Recursively merge nested dicts", "from `b` completely replaces", "no list concatenation"],
+    "intent": "JSON deep merge conflict policy"
+  }
+]

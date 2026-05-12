@@ -1,0 +1,21 @@
+{
+  "max_steps": 3,
+  "seed": 42,
+  "fallible_seed": 42,
+  "temperature": 0.0,
+  "judge_temperature": 0.0,
+  "user_temperature": 0.2,
+  "max_tokens": 1024,
+  "timeout": 120.0,
+  "clarifygpt_inference_type": "three_shot",
+  "interviewer_temperature": 0.0,
+  "interviewer_max_tokens": 2048,
+  "regenerate_askcq": false,
+  "oracle_from_llm": false,
+  "no_synthesize": false,
+  "mbpp_source_jsonl": "",
+  "mbpp_predict_jsonl": "",
+  "exec_timeout": 0.1,
+  "codeclarqa_codegen_eval": true,
+  "codeclarqa_predictions": ""
+}

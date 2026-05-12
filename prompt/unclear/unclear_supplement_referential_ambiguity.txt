@@ -1,0 +1,78 @@
+Use the General Prompt Template above.
+
+Target error type: referential_ambiguity
+
+Definition:
+Keep the same meaning, but replace one explicit noun phrase or object with a vague referring expression.
+
+Main operation:
+REFERENCE BLURRING ONLY.
+
+When relevant implicit requirement context is provided, choose an explicit noun phrase that belongs to that relevant requirement if possible, but do not delete or generalize it (only replace it with a vague pointer).
+
+Boundary rule:
+This error type is ONLY about replacing an explicit referent with a vague pointer, such as:
+- that
+- it
+- those
+- that option
+- that setup
+- that version
+- those kinds of things
+- something like that
+
+It is NOT allowed to change the noun into a broader category.
+So:
+- "public APIs" -> "something like that" = allowed
+- "public APIs" -> "external data sources" = NOT allowed
+- "demographics, economic stats, and crime data" -> "those kinds of things" = allowed
+- "demographics, economic stats, and crime data" -> "broader neighborhood data" = NOT allowed
+
+Do:
+- Replace one explicit referent with a vague pointer.
+- Keep the sentence understandable from context.
+- Keep the rest of the wording stable.
+
+Do NOT:
+- Delete content.
+- Broaden the semantic category.
+- Weaken commitment as the main operation.
+- Blur too many phrases in one short answer.
+
+Good pattern:
+Original:
+"I'm looking to compare demographics, economic stats, and crime data."
+Rewrite:
+"I'm looking to compare those kinds of things."
+
+Original:
+"Public APIs would be the best source."
+Rewrite:
+"Something like that would be the best source."
+
+Original:
+"A side-by-side comparison table is a must-have for me."
+Rewrite:
+"That setup is a must-have for me."
+
+Bad pattern:
+"External data sources would be the best source."
+Reason: that is specificity_reduction, not referential_ambiguity.
+
+Final check:
+- One explicit referent became a vague pointer.
+- No category broadening happened.
+- The sentence still sounds natural.
+
+Return ONLY a JSON object (rewrite_diagnostics is optional; omit the key if not needed):
+{
+  "rewritten_answer": "<rewritten answer>",
+  "applied_error_type": "referential_ambiguity",
+  "rewrite_diagnostics": {
+    "targeted_requirement_id": "<requirement id if available, otherwise null>",
+    "targeted_core_slot": "<the blurred referent, otherwise null>",
+    "omitted_or_generalized_value": null,
+    "rewrite_valid": true,
+    "reasoning": "Replaced an explicit referent with a vague pointer without category broadening."
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "task_type": "code_clarification__codeclarqa",
+    "task_type_display_name": "Code clarification Q&A",
+    "task_type_display_name_en": "Code clarification Q&A",
+    "task_id": "gen_code_val_36",
+    "task_name": "gen_code_val_36",
+    "conversation": [
+      {
+        "turn": 1,
+        "task_type": "code_clarification__codeclarqa",
+        "interviewer": "Do you want to call 'pandas.item' documented as 'Return the first element of the underlying data as a Python scalar.'?",
+        "user": "Yes, I want to call 'pandas.item'. There might be other things, but I can't think of them right now.",
+        "user_response_final": "Yes, I want to call 'pandas.item'. There might be other things, but I can't think of them right now.",
+        "user_response_clear": "Yes.",
+        "unclear_injected": true,
+        "unclear_error_type": "slot_omission",
+        "is_hit": false
+      }
+    ]
+  },
+  {
+    "task_type": "code_clarification__codeclarqa",
+    "task_type_display_name": "Code clarification Q&A",
+    "task_type_display_name_en": "Code clarification Q&A",
+    "task_id": "gen_code_val_165",
+    "task_name": "gen_code_val_165",
+    "conversation": [
+      {
+        "turn": 1,
+        "task_type": "code_clarification__codeclarqa",
+        "interviewer": "Do you want to call anything related to 'plot'? If yes, which one?",
+        "user": "Yes, I want to call 'pandas'. There may be other details, but I haven't really thought them through yet.",
+        "user_response_final": "Yes, I want to call 'pandas'. There may be other details, but I haven't really thought them through yet.",
+        "user_response_clear": "Yes, I want to call 'pandas.plot'",
+        "unclear_injected": true,
+        "unclear_error_type": "slot_omission",
+        "is_hit": false
+      }
+    ]
+  },
+  {
+    "task_type": "code_clarification__codeclarqa",
+    "task_type_display_name": "Code clarification Q&A",
+    "task_type_display_name_en": "Code clarification Q&A",
+    "task_id": "gen_code_val_420",
+    "task_name": "gen_code_val_420",
+    "conversation": [
+      {
+        "turn": 1,
+        "task_type": "code_clarification__codeclarqa",
+        "interviewer": "Do you want to call anything related to 'values'? If yes, which one?",
+        "user": "Yes, I want to call that.",
+        "user_response_final": "Yes, I want to call that.",
+        "user_response_clear": "Yes, I want to call 'pandas.values'",
+        "unclear_injected": true,
+        "unclear_error_type": "referential_ambiguity",
+        "is_hit": false
+      }
+    ]
+  }
+]

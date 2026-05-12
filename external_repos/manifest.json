@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-05-09T07:43:23.525312+00:00",
+  "repos": [
+    {
+      "name": "ReqElicitBench",
+      "paper": "ReqElicitGym: An Evaluation Environment for Interview Competence in Conversational Requirements Elicitation",
+      "url": "https://github.com/jdm4pku/ReqElicitBench",
+      "local_path": "external_repos/ReqElicitBench",
+      "status": "present_fetch_failed",
+      "last_checked": "2026-05-09T07:43:12.495783+00:00",
+      "notes": [
+        "fetch_failed: fatal: unable to access 'https://github.com/jdm4pku/ReqElicitBench/': Failed to connect to 127.0.0.1 port 7890 after 2115 ms: Could not connect to server",
+        "directory_exists_git_repo"
+      ],
+      "inspection_summary": {
+        "readme_present": true,
+        "data_dir_candidates": [],
+        "sample_files_preview": [
+          "conversation_result/DeepSeek-V3.2_no_thinking_all.json",
+          "conversation_result/DeepSeek-V3.2_thinking_all.json",
+          "conversation_result/Kimi-K2.5_no_thinking_all.json",
+          "conversation_result/claude-opus-4-6_no_thinking_all.json",
+          "conversation_result/gemini-3-flash-preview-nothinking_no_thinking_all.json",
+          "conversation_result/glm-4.7-flashx_no_thinking_all.json",
+          "conversation_result/glm-4.7-flashx_thinking_all.json",
+          "conversation_result/gpt-5.2_no_thinking_all.json"
+        ]
+      },
+      "task_type_candidates": [
+        "requirements_elicitation__reqelicitgym"
+      ]
+    },
+    {
+      "name": "codeclarqa",
+      "paper": "Python Code Generation by Asking Clarification Questions",
+      "url": "https://github.com/UKPLab/codeclarqa",
+      "local_path": "external_repos/codeclarqa",
+      "status": "present_fetch_failed",
+      "last_checked": "2026-05-09T07:43:14.879185+00:00",
+      "notes": [
+        "fetch_failed: fatal: unable to access 'https://github.com/UKPLab/codeclarqa/': Failed to connect to 127.0.0.1 port 7890 after 2059 ms: Could not connect to server",
+        "directory_exists_git_repo"
+      ],
+      "inspection_summary": {
+        "readme_present": true,
+        "data_dir_candidates": [],
+        "sample_files_preview": []
+      },
+      "task_type_candidates": [
+        "code_clarification__codeclarqa"
+      ]
+    },
+    {
+      "name": "ClarifyGPT",
+      "paper": "ClarifyGPT: A Framework for Enhancing LLM-Based Code Generation via Requirements Clarification",
+      "url": "https://github.com/ClarifyGPT/ClarifyGPT",
+      "local_path": "external_repos/ClarifyGPT",
+      "status": "present_fetch_failed",
+      "last_checked": "2026-05-09T07:43:17.139111+00:00",
+      "notes": [
+        "fetch_failed: fatal: unable to access 'https://github.com/ClarifyGPT/ClarifyGPT/': Failed to connect to 127.0.0.1 port 7890 after 2051 ms: Could not connect to server",
+        "directory_exists_git_repo"
+      ],
+      "inspection_summary": {
+        "readme_present": true,
+        "data_dir_candidates": [],
+        "sample_files_preview": []
+      },
+      "task_type_candidates": [
+        "code_requirement_clarification__clarifygpt"
+      ]
+    },
+    {
+      "name": "mint-bench",
+      "paper": "MINT: Evaluating LLMs in Multi-turn Interaction with Tools and Language Feedback",
+      "url": "https://github.com/xingyaoww/mint-bench",
+      "local_path": "external_repos/mint-bench",
+      "status": "present_fetch_failed",
+      "last_checked": "2026-05-09T07:43:23.525312+00:00",
+      "notes": [
+        "fetch_failed: fatal: unable to access 'https://github.com/xingyaoww/mint-bench/': Failed to connect to 127.0.0.1 port 7890 after 2033 ms: Could not connect to server",
+        "directory_exists_git_repo"
+      ],
+      "inspection_summary": {
+        "readme_present": true,
+        "data_dir_candidates": [
+          "data"
+        ],
+        "sample_files_preview": [
+          "configs/gpt-3.5-turbo-0613/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/code_generation/humaneval.json",
+          "configs/gpt-3.5-turbo-0613/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/code_generation/mbpp.json",
+          "configs/gpt-3.5-turbo-0613/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/decision_making/alfworld.json",
+          "configs/gpt-3.5-turbo-0613/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/reasoning/gsm8k.json",
+          "configs/gpt-3.5-turbo-0613/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/reasoning/hotpotqa.json",
+          "configs/gpt-3.5-turbo-0613/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/reasoning/math.json",
+          "configs/gpt-3.5-turbo-0613/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/reasoning/mmlu.json",
+          "configs/gpt-3.5-turbo-0613/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/reasoning/theoremqa.json",
+          "data/outputs/agentlm-13b-llama-2/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/code_generation/humaneval/results.jsonl",
+          "data/outputs/agentlm-13b-llama-2/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/code_generation/mbpp/results.jsonl",
+          "data/outputs/agentlm-13b-llama-2/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/decision_making/alfworld/results.jsonl",
+          "data/outputs/agentlm-13b-llama-2/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/reasoning/gsm8k/results.jsonl",
+          "data/outputs/agentlm-13b-llama-2/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/reasoning/hotpotqa/results.jsonl",
+          "data/outputs/agentlm-13b-llama-2/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/reasoning/math/results.jsonl",
+          "data/outputs/agentlm-13b-llama-2/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/reasoning/mmlu/results.jsonl",
+          "data/outputs/agentlm-13b-llama-2/F=gpt-4-0613/PHF=no_GT-textual/max5_p2+tool+cd/reasoning/theoremqa/results.jsonl"
+        ]
+      },
+      "task_type_candidates": []
+    }
+  ]
+}

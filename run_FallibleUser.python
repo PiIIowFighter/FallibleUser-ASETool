@@ -1,0 +1,710 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+FallibleUser: self-contained ReqElicitGym + ablation interviewer launcher from repo root.
+
+Injects configurable TrueSim2-style ambiguous user replies on sampled turns.
+
+Config (recommended: export session env vars alongside TrueSim2 names):
+  Precedence: CLI args > exported shell env vars > file defaults below
+
+  Typical env vars (same names as TrueSim2 / run_unclear_rewrites):
+    TRUESIM_API_KEY, TRUESIM_BASE_URL, TRUESIM_MODEL
+    TRUESIM_TEMPERATURE, TRUESIM_MAX_TOKENS, TRUESIM_TIMEOUT
+  Fallback API Key: OPENAI_API_KEY
+
+  Windows PowerShell (current window only):
+    $env:TRUESIM_API_KEY = "sk-..."
+    $env:TRUESIM_BASE_URL = "https://api.chatanywhere.tech/v1"
+    $env:TRUESIM_MODEL = "gpt-5.2"
+    python run_FallibleUser.python --mode test
+
+  bash / zsh:
+    export TRUESIM_API_KEY=sk-...
+    python run_FallibleUser.python
+
+Modes --mode (TrueSim2 batch semantics):
+  test  : task 1 only
+  top3  : first 3 tasks
+  top5  : first 5
+  top10 : first 10
+  sample: random min(sample_n, N); default sample_n=20
+  full  : all tasks
+
+Uncertainty injection (aligned with ReqElicitGym/config.py UNCLEAR_PRESETS unless overridden via CLI):
+  Randomness only engages when judge says the turn is relevant to implied requirements.
+
+  1. Sample roll ~ Uniform[0,1): if roll >= preset p_trigger, skip injection and keep clear reply.
+  2. Else sample one of slot_omission / specificity_reduction / referential_ambiguity using normalized weights (w1,w2,w3).
+  3. Call user model with that error template + unclear_general + supplement templates to mint the ambiguous reply.
+
+  Low / medium / high presets differ by p_trigger and weights; CLI may override via --unclear-p-trigger / --unclear-weights.
+
+Run after wiring TRUESIM_*; omitting env vars falls back to the constants lower in this file:
+  python run_FallibleUser.python
+  python run_FallibleUser.python --mode top3 --unclear-error-level high
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import random
+import sys
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+# === File defaults used when matching TRUESIM_* vars are absent in the shell ===
+# Same meaning as legacy TrueSim2 script headers — prefer exporting $env:/export first.
+API_KEY: str = ""
+BASE_URL: str = "https://api.chatanywhere.tech/v1"
+MODEL_NAME: str = "gpt-5.1"
+INTERVIEWER_TEMPERATURE: float = 0.0
+JUDGE_TEMPERATURE: float = 0.0
+USER_TEMPERATURE: float = 0.0
+MAX_TOKENS: int = 1024
+API_TIMEOUT: float = 120.0
+# =================================================================
+
+_REPO_ROOT = Path(__file__).resolve().parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+
+def _configure_stdio_utf8() -> None:
+    """On Windows non-TTY redirects, libc may emit non-UTF-8 bytes; normalize for log viewers."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8", errors="replace")
+        except (OSError, ValueError, AttributeError, TypeError):
+            pass
+
+
+_configure_stdio_utf8()
+
+
+
+
+def _resolve_api_key(cli: str | None) -> str:
+    """CLI overrides TRUESIM_API_KEY / OPENAI_API_KEY overrides file API_KEY."""
+    s = (cli or "").strip()
+    if s:
+        return s
+    return (
+        (os.environ.get("TRUESIM_API_KEY", "") or "").strip()
+        or (os.environ.get("OPENAI_API_KEY", "") or "").strip()
+        or API_KEY.strip()
+    )
+
+
+def _resolve_base_url(cli: str | None) -> str:
+    """CLI overrides TRUESIM_BASE_URL overrides file BASE_URL."""
+    if cli is not None and str(cli).strip():
+        return str(cli).strip()
+    e = (os.environ.get("TRUESIM_BASE_URL", "") or "").strip()
+    if e:
+        return e
+    return (BASE_URL or "").strip() or "https://api.chatanywhere.tech/v1"
+
+
+def _role_api_key(override: str | None, fallback: str) -> str:
+    s = (override or "").strip()
+    return s if s else fallback
+
+
+def _role_base_url(override: str | None, fallback: str) -> str:
+    if override is not None and str(override).strip():
+        return str(override).strip()
+    return fallback
+
+
+def _resolve_default_model(cli: str | None) -> str:
+    """CLI overrides TRUESIM_MODEL overrides file MODEL_NAME."""
+    if cli is not None and str(cli).strip():
+        return str(cli).strip()
+    e = (os.environ.get("TRUESIM_MODEL", "") or "").strip()
+    if e:
+        return e
+    return (MODEL_NAME or "").strip()
+
+
+def _env_float(name: str, file_fallback: float) -> float:
+    """Prefer env var ``name`` if set, else fallback constant."""
+    ev = (os.environ.get(name, "") or "").strip()
+    if ev:
+        return float(ev)
+    return file_fallback
+
+
+def _env_int(name: str, file_fallback: int) -> int:
+    ev = (os.environ.get(name, "") or "").strip()
+    if ev:
+        return int(ev)
+    return file_fallback
+
+
+def select_samples_by_application_type(all_tasks, samples_per_type=1, seed=None):
+    if seed is not None:
+        random.seed(seed)
+    tasks_by_type = defaultdict(list)
+    for task in all_tasks:
+        app_type = task.get("application_type", "Unknown")
+        tasks_by_type[app_type].append(task)
+    selected_tasks = []
+    for _app_type, tasks in tasks_by_type.items():
+        num_available = len(tasks)
+        if num_available >= samples_per_type:
+            selected = random.sample(tasks, samples_per_type)
+            selected_tasks.extend(selected)
+        else:
+            selected_tasks.extend(tasks)
+    return selected_tasks
+
+
+def _parse_unclear_weights(s: str | None) -> tuple[float | None, float | None, float | None]:
+    if not s or not str(s).strip():
+        return None, None, None
+    parts = [float(x.strip()) for x in str(s).split(",")]
+    if len(parts) != 3:
+        raise ValueError("--unclear-weights expects exactly three comma-separated floats e.g. 0.34,0.33,0.33")
+    return parts[0], parts[1], parts[2]
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="FallibleUser: ReqElicitGym ablations + ambiguous user injections",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "--exp",
+        type=str,
+        choices=["dfs", "dfs_init", "dfs_init_gate", "dfs_init_ctx", "dfs_init_ctx_gate"],
+        default="dfs_init_ctx_gate",
+        help="Which ablated interviewer preset to run",
+    )
+    parser.add_argument("--tree-path", type=str, default=None, help="JSON path for the clarification tree")
+    parser.add_argument(
+        "--mode",
+        choices=["top3", "top5", "top10", "sample", "full", "test"],
+        default="test",
+        help="Subset: test=first row, top3/top5/top10 prefixes, sample=random subset, full=all (TrueSim2 semantics)",
+    )
+    parser.add_argument("--sample-n", type=int, default=None, help="Sample mode count; defaults to 20")
+    parser.add_argument(
+        "--model",
+        type=str,
+        default=None,
+        help="Highest priority flag; falls back to TRUESIM_MODEL then MODEL_NAME.",
+    )
+    parser.add_argument(
+        "--temperature",
+        type=float,
+        default=None,
+        help="Highest priority flag; defaults to INTERVIEWER_TEMPERATURE in this file.",
+    )
+    parser.add_argument(
+        "--timeout",
+        type=float,
+        default=None,
+        help="Highest priority flag; falls back to TRUESIM_TIMEOUT then API_TIMEOUT.",
+    )
+    parser.add_argument(
+        "--api-key",
+        type=str,
+        default="",
+        help="Highest priority flag; falls back to TRUESIM_API_KEY / OPENAI_API_KEY then API_KEY.",
+    )
+    parser.add_argument(
+        "--base-url",
+        type=str,
+        default=None,
+        help="Highest priority flag; falls back to TRUESIM_BASE_URL then BASE_URL.",
+    )
+    parser.add_argument(
+        "--interviewer-api-key",
+        type=str,
+        default="",
+        help="Interviewer API key; mirrors --api-key when blank.",
+    )
+    parser.add_argument(
+        "--interviewer-base-url",
+        type=str,
+        default=None,
+        help="Interviewer Base URL; mirrors --base-url when blank.",
+    )
+    parser.add_argument(
+        "--judge-api-key",
+        type=str,
+        default="",
+        help="Judge API key; mirrors --api-key when blank.",
+    )
+    parser.add_argument(
+        "--judge-base-url",
+        type=str,
+        default=None,
+        help="Judge Base URL; mirrors --base-url when blank.",
+    )
+    parser.add_argument(
+        "--user-api-key",
+        type=str,
+        default="",
+        help="User-simulator API key; mirrors --api-key when blank.",
+    )
+    parser.add_argument(
+        "--user-base-url",
+        type=str,
+        default=None,
+        help="User Base URL; mirrors --base-url when blank.",
+    )
+    parser.add_argument(
+        "--judge-model",
+        type=str,
+        default=None,
+        help="Judge chat model (defaults to the resolved interviewer model when blank).",
+    )
+    parser.add_argument(
+        "--user-model",
+        type=str,
+        default=None,
+        help="User-simulator LLM (+ unclear rewrite backend); defaults like --model.",
+    )
+    parser.add_argument(
+        "--judge-temperature",
+        type=float,
+        default=None,
+        help="Highest priority flag; defaults to file JUDGE_TEMPERATURE.",
+    )
+    parser.add_argument(
+        "--user-temperature",
+        type=float,
+        default=None,
+        help="Highest priority flag; falls back to TRUESIM_TEMPERATURE then USER_TEMPERATURE.",
+    )
+    parser.add_argument(
+        "--max-tokens",
+        type=int,
+        default=None,
+        help="Highest priority flag; falls back to TRUESIM_MAX_TOKENS then MAX_TOKENS.",
+    )
+    parser.add_argument("--output-conversation-dir", type=str, default=None, help="Conversation JSON export directory")
+    parser.add_argument("--output-metrics-dir", type=str, default=None, help="Metrics JSON export directory")
+    parser.add_argument(
+        "--data-path",
+        type=str,
+        default=None,
+        help="Task corpus JSON path (defaults to FallibleUser/data/test.json)",
+    )
+    parser.add_argument("--max-steps", type=int, default=None, help="Max dialogue steps per episode")
+    parser.add_argument("--max-turns-per-category-no-gate", type=int, default=None)
+    parser.add_argument("--cat-check-threshold", type=int, default=None)
+    parser.add_argument("--followup-threshold", type=int, default=None)
+    parser.add_argument("--tree-percentage", type=float, default=None)
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42,
+        help="Random seed controlling task sampling order (defaults to 42).",
+    )
+    parser.add_argument(
+        "--fallible-seed",
+        type=int,
+        default=None,
+        help="Env-wide RNG seed (unclear injections, etc.). Defaults to --seed.",
+    )
+    parser.add_argument("--verbose", action="store_true", help="Verbose logging")
+    parser.add_argument("--no-verbose", action="store_true", help="Mute verbose stdout")
+
+    parser.add_argument(
+        "--unclear-error-level",
+        choices=["low", "medium", "high"],
+        default="medium",
+        help="Unclear-response preset controlling master trigger probability + error weights.",
+    )
+    parser.add_argument(
+        "--no-unclear-injection",
+        action="store_true",
+        help="Disable ambiguity injection (always emit oracle-clear replies)",
+    )
+    parser.add_argument(
+        "--unclear-p-trigger",
+        type=float,
+        default=None,
+        help="Overrides the preset master trigger probability in [0,1].",
+    )
+    parser.add_argument(
+        "--unclear-weights",
+        type=str,
+        default=None,
+        help="Comma triple overriding slot/spec/ref weights.",
+    )
+    parser.add_argument(
+        "--unclear-prompt-dir",
+        type=str,
+        default=None,
+        help="Folder containing unclear_general/supplement prompts (defaults to FallibleUser/prompt/unclear)",
+    )
+    parser.add_argument(
+        "--task-type-id",
+        type=str,
+        default="requirements_elicitation__reqelicitgym",
+        dest="task_type_id",
+        help="Task type identifier written into exported metrics/conversation JSON (metadata)",
+    )
+    parser.add_argument(
+        "--task-type-display-name",
+        type=str,
+        default="Requirements elicitation (ReqElicitGym)",
+        dest="task_type_display_name",
+        help="Human-readable task type label stored with outputs",
+    )
+    parser.add_argument(
+        "--task-type-display-name-en",
+        type=str,
+        default="",
+        dest="task_type_display_name_en",
+        help="English task type label stored with outputs (optional)",
+    )
+    return parser
+
+
+def inject_export_task_labels(
+    metrics_path_str: str,
+    conv_path_str: str,
+    task_type_id: str,
+    display_name: str,
+    display_name_en: str = "",
+) -> None:
+    """Attach task_type metadata to ReqElicit output JSON."""
+    mt = Path(metrics_path_str)
+    cv = Path(conv_path_str)
+    try:
+        if mt.is_file():
+            data_m = json.loads(mt.read_text(encoding="utf-8"))
+            data_m["task_type"] = task_type_id
+            data_m["task_type_display_name"] = display_name
+            if display_name_en:
+                data_m["task_type_display_name_en"] = display_name_en
+            mt.write_text(json.dumps(data_m, ensure_ascii=False, indent=2), encoding="utf-8")
+        if cv.is_file():
+            blob = json.loads(cv.read_text(encoding="utf-8"))
+            tasks = blob if isinstance(blob, list) else [blob]
+            for t in tasks:
+                if not isinstance(t, dict):
+                    continue
+                t.setdefault("task_type", task_type_id)
+                t.setdefault("task_type_display_name", display_name)
+                if display_name_en:
+                    t.setdefault("task_type_display_name_en", display_name_en)
+                for turn in t.get("conversation") or []:
+                    if isinstance(turn, dict):
+                        turn.setdefault("task_type", task_type_id)
+            cv.write_text(json.dumps(blob, ensure_ascii=False, indent=2), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def main() -> None:
+    args = build_parser().parse_args()
+
+    # Same precedence as legacy TrueSim2 scripts: exported env wins over file constants.
+    user_temp_base = _env_float("TRUESIM_TEMPERATURE", USER_TEMPERATURE)
+    timeout_base = _env_float("TRUESIM_TIMEOUT", API_TIMEOUT)
+    max_tokens_base = _env_int("TRUESIM_MAX_TOKENS", MAX_TOKENS)
+
+    _tool_task_out = _REPO_ROOT / "tool" / "output" / args.task_type_id
+
+    DEFAULTS = {
+        "tree_path": str(_REPO_ROOT / "output" / "save_tree" / "Typo_Tree.json"),
+        "sample_n": 20,
+        "temperature": INTERVIEWER_TEMPERATURE,
+        "output_conversation_dir": str(_tool_task_out / "conversation"),
+        "output_metrics_dir": str(_tool_task_out / "metrics"),
+        "data_path": str(_REPO_ROOT / "data" / "test.json"),
+        "max_steps": 20,
+        "max_turns_per_category_no_gate": 3,
+        "cat_check_threshold": 2,
+        "followup_threshold": 2,
+        "tree_percentage": 100.0,
+        "judge_temperature": JUDGE_TEMPERATURE,
+        "user_temperature": user_temp_base,
+        "max_tokens": max_tokens_base,
+        "timeout": timeout_base,
+        "verbose": True,
+    }
+
+    exp_name = args.exp
+    use_initial_priority = exp_name not in ("dfs",)
+    use_context_priority = exp_name in ("dfs_init_ctx", "dfs_init_ctx_gate")
+    use_category_gating = exp_name in ("dfs_init_gate", "dfs_init_ctx_gate")
+
+    api_key = _resolve_api_key(args.api_key)
+    base_url = _resolve_base_url(args.base_url)
+    interviewer_api_key = _role_api_key(getattr(args, "interviewer_api_key", None), api_key)
+    judge_api_key = _role_api_key(getattr(args, "judge_api_key", None), api_key)
+    user_api_key = _role_api_key(getattr(args, "user_api_key", None), api_key)
+    interviewer_base_url = _role_base_url(getattr(args, "interviewer_base_url", None), base_url)
+    judge_base_url = _role_base_url(getattr(args, "judge_base_url", None), base_url)
+    user_base_url = _role_base_url(getattr(args, "user_base_url", None), base_url)
+    default_model = _resolve_default_model(args.model)
+    if not default_model:
+        print(
+            "Error: specify a model via --model, or set TRUESIM_MODEL in the environment, "
+            "or fill MODEL_NAME in this file."
+        )
+        sys.exit(1)
+
+    model = default_model
+    judge_model = (args.judge_model or "").strip() or model
+    user_model = (args.user_model or "").strip() or model
+
+    tree_path = args.tree_path or DEFAULTS["tree_path"]
+    mode = args.mode
+    sample_n = args.sample_n if args.sample_n is not None else DEFAULTS["sample_n"]
+    temperature = args.temperature if args.temperature is not None else DEFAULTS["temperature"]
+    timeout = args.timeout if args.timeout is not None else DEFAULTS["timeout"]
+    max_tokens = args.max_tokens if args.max_tokens is not None else DEFAULTS["max_tokens"]
+    judge_temperature = (
+        args.judge_temperature
+        if args.judge_temperature is not None
+        else DEFAULTS["judge_temperature"]
+    )
+    user_temperature = (
+        args.user_temperature
+        if args.user_temperature is not None
+        else DEFAULTS["user_temperature"]
+    )
+    conversation_dir = args.output_conversation_dir or DEFAULTS["output_conversation_dir"]
+    metrics_dir = args.output_metrics_dir or DEFAULTS["output_metrics_dir"]
+    data_path = args.data_path or DEFAULTS["data_path"]
+    max_steps = args.max_steps if args.max_steps is not None else DEFAULTS["max_steps"]
+    max_turns_per_category_no_gate = (
+        args.max_turns_per_category_no_gate
+        if args.max_turns_per_category_no_gate is not None
+        else DEFAULTS["max_turns_per_category_no_gate"]
+    )
+    cat_check_threshold = (
+        args.cat_check_threshold if args.cat_check_threshold is not None else DEFAULTS["cat_check_threshold"]
+    )
+    followup_threshold = (
+        args.followup_threshold if args.followup_threshold is not None else DEFAULTS["followup_threshold"]
+    )
+    tree_percentage = args.tree_percentage if args.tree_percentage is not None else DEFAULTS["tree_percentage"]
+    verbose = DEFAULTS["verbose"] if not args.no_verbose else (args.verbose or False)
+
+    w1, w2, w3 = _parse_unclear_weights(args.unclear_weights)
+    if args.unclear_prompt_dir:
+        unclear_prompt_resolved = args.unclear_prompt_dir
+        if not os.path.isabs(unclear_prompt_resolved):
+            unclear_prompt_resolved = str(_REPO_ROOT / unclear_prompt_resolved)
+    else:
+        unclear_prompt_resolved = str(_REPO_ROOT / "prompt" / "unclear")
+
+    if not interviewer_api_key or not judge_api_key or not user_api_key:
+        print(
+            "Error: set TRUESIM_API_KEY (or OPENAI_API_KEY), or pass --api-key / "
+            "--interviewer-api-key / --judge-api-key / --user-api-key, or fill API_KEY in defaults."
+        )
+        sys.exit(1)
+
+    if not os.path.isabs(tree_path):
+        tree_path = str(_REPO_ROOT / tree_path)
+    if not os.path.exists(tree_path):
+        candidate = _REPO_ROOT / "output" / "save_tree" / "LLMTree.auto-p.json"
+        if candidate.exists():
+            tree_path = str(candidate)
+        else:
+            print(f"Error: tree file not found: {tree_path}")
+            sys.exit(1)
+
+    if not os.path.exists(data_path):
+        print(f"Error: data file not found: {data_path}")
+        sys.exit(1)
+
+    with open(data_path, "r", encoding="utf-8") as f:
+        all_tasks = json.load(f)
+    total_tasks_in_file = len(all_tasks)
+
+    if mode == "test":
+        selected_tasks = all_tasks[:1]
+        print(f"Mode: test, running 1 / {total_tasks_in_file} tasks")
+    elif mode == "top3":
+        selected_tasks = all_tasks[:3]
+        print(f"Mode: top3, first 3 of {total_tasks_in_file} tasks")
+    elif mode == "top5":
+        selected_tasks = all_tasks[:5]
+        print(f"Mode: top5, first 5 of {total_tasks_in_file} tasks")
+    elif mode == "top10":
+        selected_tasks = all_tasks[:10]
+        print(f"Mode: top10, first 10 of {total_tasks_in_file} tasks")
+    elif mode == "full":
+        selected_tasks = all_tasks
+        print(f"Mode: full, all {total_tasks_in_file} tasks")
+    else:
+        rng = random.Random(args.seed)
+        selected_tasks = rng.sample(all_tasks, min(sample_n, len(all_tasks)))
+        print(
+            f"Mode: sample, {total_tasks_in_file} tasks in file, {len(selected_tasks)} sampled (seed={args.seed})"
+        )
+
+    data_dir = Path(data_path).parent
+    unclear_level = args.unclear_error_level
+    temp_name = f"test_fallible_{mode}_{exp_name}_{unclear_level}.json"
+    temp_data_path = data_dir / temp_name
+    with open(temp_data_path, "w", encoding="utf-8") as f:
+        json.dump(selected_tasks, f, ensure_ascii=False, indent=2)
+
+    os.makedirs(conversation_dir, exist_ok=True)
+    os.makedirs(metrics_dir, exist_ok=True)
+    time_suffix = datetime.now().strftime("%Y%m%d_%H%M%S")
+    evaluation_result_path = str(
+        Path(metrics_dir) / f"fallible_{model}_{exp_name}_{unclear_level}_{time_suffix}.json"
+    )
+    conversation_result_path = str(
+        Path(conversation_dir) / f"fallible_{model}_{exp_name}_{unclear_level}_{time_suffix}.json"
+    )
+
+    if interviewer_api_key:
+        os.environ["OPENAI_API_KEY"] = interviewer_api_key
+    if interviewer_base_url:
+        os.environ["OPENAI_BASE_URL"] = interviewer_base_url
+
+    from ReqElicitGym.config import ReqElicitGymConfig
+    from ReqElicitGym.env import ReqElicitGym
+    from TypoAgent.retriever import AblationInterviewer
+
+    fallible_seed_eff = args.fallible_seed if args.fallible_seed is not None else args.seed
+
+    config = ReqElicitGymConfig(
+        data_path=str(temp_data_path),
+        judge_api_key=judge_api_key,
+        judge_base_url=judge_base_url,
+        judge_model_name=judge_model,
+        judge_temperature=judge_temperature,
+        judge_max_tokens=max_tokens,
+        judge_timeout=timeout,
+        user_api_key=user_api_key,
+        user_base_url=user_base_url,
+        user_model_name=user_model,
+        user_temperature=user_temperature,
+        user_max_tokens=max_tokens,
+        user_timeout=timeout,
+        user_answer_quality="high",
+        max_steps=max_steps,
+        verbose=verbose,
+        evaluation_result_path=evaluation_result_path,
+        conversation_result_path=conversation_result_path,
+        project_root=None,
+        unclear_prompt_dir=unclear_prompt_resolved,
+        unclear_injection_enabled=not args.no_unclear_injection,
+        unclear_error_level=args.unclear_error_level,
+        unclear_p_trigger=args.unclear_p_trigger,
+        unclear_w_slot=w1,
+        unclear_w_spec=w2,
+        unclear_w_ref=w3,
+        seed=fallible_seed_eff,
+    )
+
+    config.validate()
+
+    print("=" * 60)
+    print("FallibleUser configuration")
+    print("=" * 60)
+    print(f"  Ablation preset: {exp_name}")
+    print(f"    use_initial_priority: {use_initial_priority}")
+    print(f"    use_context_priority: {use_context_priority}")
+    print(f"    use_category_gating: {use_category_gating}")
+    print(f"    category thresholds: cat_check={cat_check_threshold}, followup={followup_threshold}")
+    print(f"  Data file: {temp_data_path}")
+    print(f"  Tree path: {tree_path}")
+    print(f"  Mode: {mode} (tasks: {len(selected_tasks)})")
+    _ms_disp = "unlimited (-1)" if max_steps == -1 else str(max_steps)
+    print(f"  max_steps: {_ms_disp}")
+    _bu_iv = interviewer_base_url
+    _bu_j = judge_base_url
+    _bu_u = user_base_url
+    if _bu_iv == _bu_j == _bu_u:
+        print(f"  base_url: {_bu_iv}")
+    else:
+        print(f"  interviewer_base_url: {_bu_iv}")
+        print(f"  judge_base_url: {_bu_j}")
+        print(f"  user_base_url: {_bu_u}")
+    print(f"  Interviewer: {model}  temp={temperature}")
+    print(f"  Judge: {judge_model}  temp={judge_temperature}  max_tokens={max_tokens}  timeout={timeout}")
+    print(f"  User:   {user_model}  temp={user_temperature}  max_tokens={max_tokens}  timeout={timeout}")
+    print(f"  unclear injection: {config.unclear_injection_enabled}  level={config.unclear_error_level}")
+    print(f"  conversation: {conversation_result_path}")
+    print(f"  metrics: {evaluation_result_path}")
+    print("=" * 60)
+
+    env = ReqElicitGym(config)
+    env.current_task_index = 0
+
+    interviewer = AblationInterviewer(
+        api_key=interviewer_api_key,
+        model_name=model,
+        temperature=temperature,
+        max_tokens=2048,
+        timeout=timeout,
+        base_url=interviewer_base_url,
+        fixed_tree_path=tree_path,
+        tree_percentage=tree_percentage,
+        use_initial_priority=use_initial_priority,
+        use_context_priority=use_context_priority,
+        use_category_gating=use_category_gating,
+        max_turns_per_category_no_gate=max_turns_per_category_no_gate if not use_category_gating else None,
+        cat_check_threshold=cat_check_threshold,
+        followup_threshold=followup_threshold,
+    )
+
+    print(f"Interviewer: {interviewer}\n")
+
+    results = env.run_all_tasks(interviewer)
+
+    try:
+        env.save_evaluation_results(file_path=None, interviewer_model_name=interviewer.model_name)
+        print(f"Evaluation saved: {evaluation_result_path}")
+    except Exception as e:
+        print(f"Failed to save evaluation: {e}")
+        import traceback
+
+        traceback.print_exc()
+
+    try:
+        env.save_conversation_results(file_path=None)
+        print(f"Conversation saved: {conversation_result_path}")
+    except Exception as e:
+        print(f"Failed to save conversation: {e}")
+        import traceback
+
+        traceback.print_exc()
+
+    inject_export_task_labels(
+        evaluation_result_path,
+        conversation_result_path,
+        args.task_type_id,
+        args.task_type_display_name,
+        getattr(args, "task_type_display_name_en", "") or "",
+    )
+
+    if temp_data_path.exists():
+        try:
+            temp_data_path.unlink()
+        except OSError:
+            pass
+
+    overall_metrics = results.get("overall_metrics", {})
+    if overall_metrics:
+        print("\nMetrics summary:")
+        print(f"  Average elicitation ratio: {overall_metrics.get('elicitation_ratio', 0.0):.2%}")
+        print(f"  Average TKQR: {overall_metrics.get('tkqr', 0.0):.4f}")
+        print(f"  Average ORA: {overall_metrics.get('ora', 0.0):.4f}")
+
+    print("\nDone.")
+    return results
+
+
+if __name__ == "__main__":
+    main()

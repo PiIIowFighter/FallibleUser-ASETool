@@ -1,0 +1,895 @@
+[
+  {
+    "task_id": "task_0",
+    "task_name": "Food Distribution and Volunteer Management System",
+    "initial_requirements": "I want a website that helps coordinate food donations and distribution, and connects people who need food with those who want to help.",
+    "user_stories": [
+      "As a user, I want to donate food through the website, so that I can contribute to food distribution efforts.",
+      "As a user, I want to access food distribution functionalities on the website, so that I can participate in receiving distributed food.",
+      "As a user, I want the website to provide volunteer management functionalities, so that volunteers can be organized and coordinated.",
+      "As a user, I want to browse food donation information, so that I can view available donated food and related details.",
+      "As a user, I want to apply for food distribution through the website, so that I can request food support.",
+      "As a user, I want to view volunteer information, so that I can see details about volunteers and their roles.",
+      "As a user, I want to manage my own account on the website, so that I can maintain my personal information and settings.",
+      "As a user, I want the website to use an azure background, so that the visual appearance matches the specified color scheme.",
+      "As a user, I want the website components to use midnight blue, so that the component styling matches the specified color scheme."
+    ],
+    "user_answer_quality": "high",
+    "unclear_injection_enabled": true,
+    "unclear_error_level": "medium",
+    "interviewer_model": "gpt-4o-mini",
+    "conversation": [
+      {
+        "turn": 1,
+        "interviewer": "What specific messaging and chat capabilities do you envision for the website?",
+        "user": "I haven't really thought about specific messaging and chat capabilities yet. Keeping it simple for now is fine.",
+        "action_type": "probe",
+        "pre_action_type": "probe",
+        "qa_action_type": "probe",
+        "is_relevant_to_url": false,
+        "question_targets_requirement": false,
+        "is_successfully_elicited": false,
+        "elicited_requirement_ids": [],
+        "hit_details": [],
+        "is_hit": false,
+        "elicitation_ratio": 0.0,
+        "pre_judgement": {
+          "action_type": "probe",
+          "is_relevant_to_implied_requirements": false,
+          "relevant_implied_requirements_id": null,
+          "reasoning": "The interviewer is probing for specific details about messaging and chat capabilities, which are not explicitly covered in the remaining requirements. This question seeks to gather new information rather than clarifying existing requirements."
+        },
+        "qa_judgement": {
+          "action_type": "probe",
+          "question_targets_requirement": false,
+          "is_successfully_elicited": false,
+          "elicited_requirement_ids": [],
+          "hit_details": [],
+          "reasoning": "The latest question about messaging and chat capabilities did not elicit any specific requirements, as the user's response indicated they had not thought about this aspect yet and preferred to keep it simple. Therefore, no implicit requirements were successfully elicited.",
+          "qa_judge_parse_failed": false,
+          "qa_judge_raw": {
+            "action_type": "probe",
+            "question_targets_requirement": false,
+            "is_successfully_elicited": false,
+            "elicited_requirement_ids": [],
+            "hit_details": [],
+            "reasoning": "The latest question about messaging and chat capabilities did not elicit any specific requirements, as the user's response indicated they had not thought about this aspect yet and preferred to keep it simple. Therefore, no implicit requirements were successfully elicited."
+          }
+        },
+        "user_response_clear": "I haven't really thought about specific messaging and chat capabilities yet. Keeping it simple for now is fine.",
+        "user_response_final": "I haven't really thought about specific messaging and chat capabilities yet. Keeping it simple for now is fine.",
+        "unclear_injected": false,
+        "unclear_error_type": null,
+        "unclear_parse_failed": false,
+        "unclear_injection_skipped_reason": "not_relevant",
+        "unclear_p_trigger_rolled": null,
+        "unclear_p_trigger": null,
+        "unclear_injection": {
+          "injected": false,
+          "parse_failed": false,
+          "error_type": null,
+          "text_before_rewrite": "I haven't really thought about specific messaging and chat capabilities yet. Keeping it simple for now is fine.",
+          "text_after_rewrite": null,
+          "text_shown_to_interviewer": "I haven't really thought about specific messaging and chat capabilities yet. Keeping it simple for now is fine."
+        },
+        "task_type": "requirements_elicitation__reqelicitgym"
+      },
+      {
+        "turn": 2,
+        "interviewer": "What specific features for user-generated content and community interaction do you envision for the website?",
+        "user": "I haven't really thought about specific features for user-generated content and community interaction yet. Keeping it simple for now is fine.",
+        "action_type": "probe",
+        "pre_action_type": "probe",
+        "qa_action_type": "probe",
+        "is_relevant_to_url": true,
+        "question_targets_requirement": true,
+        "is_successfully_elicited": false,
+        "elicited_requirement_ids": [],
+        "hit_details": [],
+        "is_hit": false,
+        "elicitation_ratio": 0.0,
+        "pre_judgement": {
+          "action_type": "probe",
+          "is_relevant_to_implied_requirements": true,
+          "relevant_implied_requirements_id": "null",
+          "reasoning": "The interviewer is probing for specific features related to user-generated content and community interaction, which is relevant to the overall interaction aspect of the website. However, it does not directly relate to any of the remaining requirements listed."
+        },
+        "qa_judgement": {
+          "action_type": "probe",
+          "question_targets_requirement": true,
+          "is_successfully_elicited": false,
+          "elicited_requirement_ids": [],
+          "hit_details": [],
+          "reasoning": "The latest question asked about specific features for user-generated content and community interaction, but the user's response indicated they haven't thought about it yet and prefer to keep it simple. This does not provide any concrete information to elicit the remaining implicit requirements, which remain unaddressed.",
+          "qa_judge_parse_failed": false,
+          "qa_judge_raw": {
+            "action_type": "probe",
+            "question_targets_requirement": true,
+            "is_successfully_elicited": false,
+            "elicited_requirement_ids": [],
+            "hit_details": [],
+            "reasoning": "The latest question asked about specific features for user-generated content and community interaction, but the user's response indicated they haven't thought about it yet and prefer to keep it simple. This does not provide any concrete information to elicit the remaining implicit requirements, which remain unaddressed."
+          }
+        },
+        "user_response_clear": "I haven't really thought about specific features for user-generated content and community interaction yet. Keeping it simple for now is fine.",
+        "user_response_final": "I haven't really thought about specific features for user-generated content and community interaction yet. Keeping it simple for now is fine.",
+        "unclear_injected": false,
+        "unclear_error_type": null,
+        "unclear_parse_failed": false,
+        "unclear_injection_skipped_reason": "no_resolved_allowed_requirement",
+        "unclear_p_trigger_rolled": 0.6394267984578837,
+        "unclear_p_trigger": 0.88,
+        "unclear_injection": {
+          "injected": false,
+          "parse_failed": false,
+          "error_type": null,
+          "text_before_rewrite": "I haven't really thought about specific features for user-generated content and community interaction yet. Keeping it simple for now is fine.",
+          "text_after_rewrite": null,
+          "text_shown_to_interviewer": "I haven't really thought about specific features for user-generated content and community interaction yet. Keeping it simple for now is fine."
+        },
+        "task_type": "requirements_elicitation__reqelicitgym"
+      },
+      {
+        "turn": 3,
+        "interviewer": "Is there one specific interaction requirement you'd like to add—for example, how the interface should feel (e.g. speed, responsiveness), how search or navigation should work, or how buttons/controls should behave? Please describe just one, or say if you have none.",
+        "user": "I prefer the website to support volunteer coordination. There are probably other details too, but nothing else comes to mind right now.",
+        "action_type": "probe",
+        "pre_action_type": "probe",
+        "qa_action_type": "probe",
+        "is_relevant_to_url": true,
+        "question_targets_requirement": true,
+        "is_successfully_elicited": false,
+        "elicited_requirement_ids": [],
+        "hit_details": [
+          {
+            "requirement_id": "IR1",
+            "decision": "partial",
+            "question_coverage": "complete",
+            "answer_disclosure": "partial",
+            "evidence_from_question": "Is there one specific interaction requirement you'd like to add",
+            "evidence_from_answer": "I prefer the website to support volunteer coordination.",
+            "missing_or_unclear_parts": [
+              "management so that volunteer activities can be organized in a structured way."
+            ],
+            "reasoning": "The user mentions a preference for supporting volunteer coordination, but does not provide the complete requirement, specifically omitting the management aspect and the structured organization of activities."
+          }
+        ],
+        "is_hit": false,
+        "elicitation_ratio": 0.0,
+        "pre_judgement": {
+          "action_type": "probe",
+          "is_relevant_to_implied_requirements": true,
+          "relevant_implied_requirements_id": "IR1",
+          "reasoning": "The interviewer is probing for specific interaction requirements, which relates to the implied requirement IR1 about supporting volunteer coordination and management. The question is focused on gathering more detailed information about how the user envisions the interaction aspects of the website."
+        },
+        "qa_judgement": {
+          "action_type": "probe",
+          "question_targets_requirement": true,
+          "is_successfully_elicited": false,
+          "elicited_requirement_ids": [],
+          "hit_details": [
+            {
+              "requirement_id": "IR1",
+              "decision": "partial",
+              "question_coverage": "complete",
+              "answer_disclosure": "partial",
+              "evidence_from_question": "Is there one specific interaction requirement you'd like to add",
+              "evidence_from_answer": "I prefer the website to support volunteer coordination.",
+              "missing_or_unclear_parts": [
+                "management so that volunteer activities can be organized in a structured way."
+              ],
+              "reasoning": "The user mentions a preference for supporting volunteer coordination, but does not provide the complete requirement, specifically omitting the management aspect and the structured organization of activities."
+            }
+          ],
+          "reasoning": "The user's answer partially addresses the requirement for volunteer coordination but lacks the necessary detail about management and structured organization, making it incomplete.",
+          "qa_judge_parse_failed": false,
+          "qa_judge_raw": {
+            "action_type": "probe",
+            "question_targets_requirement": true,
+            "is_successfully_elicited": false,
+            "elicited_requirement_ids": [],
+            "hit_details": [
+              {
+                "requirement_id": "IR1",
+                "decision": "partial",
+                "question_coverage": "complete",
+                "answer_disclosure": "partial",
+                "evidence_from_question": "Is there one specific interaction requirement you'd like to add",
+                "evidence_from_answer": "I prefer the website to support volunteer coordination.",
+                "missing_or_unclear_parts": [
+                  "management so that volunteer activities can be organized in a structured way."
+                ],
+                "reasoning": "The user mentions a preference for supporting volunteer coordination, but does not provide the complete requirement, specifically omitting the management aspect and the structured organization of activities."
+              }
+            ],
+            "reasoning": "The user's answer partially addresses the requirement for volunteer coordination but lacks the necessary detail about management and structured organization, making it incomplete."
+          }
+        },
+        "user_response_clear": "I prefer the website to support volunteer coordination and management so that volunteer activities can be organized in a structured way. I haven't thought about other specific interaction requirements yet.",
+        "user_response_final": "I prefer the website to support volunteer coordination. There are probably other details too, but nothing else comes to mind right now.",
+        "unclear_injected": true,
+        "unclear_error_type": "slot_omission",
+        "unclear_parse_failed": false,
+        "unclear_injection_skipped_reason": null,
+        "unclear_p_trigger_rolled": 0.025010755222666936,
+        "unclear_p_trigger": 0.88,
+        "unclear_injection": {
+          "injected": true,
+          "parse_failed": false,
+          "error_type": "slot_omission",
+          "text_before_rewrite": "I prefer the website to support volunteer coordination and management so that volunteer activities can be organized in a structured way. I haven't thought about other specific interaction requirements yet.",
+          "text_after_rewrite": "I prefer the website to support volunteer coordination. There are probably other details too, but nothing else comes to mind right now.",
+          "text_shown_to_interviewer": "I prefer the website to support volunteer coordination. There are probably other details too, but nothing else comes to mind right now.",
+          "relevant_requirement_context": "Requirement ID: IR1\nAspect: Interaction\nRequirement: I prefer the website to support volunteer coordination and management so that volunteer activities can be organized in a structured way.",
+          "relevant_requirement_ids_for_rewrite": [
+            "IR1"
+          ],
+          "relevant_requirement_context_missing": false,
+          "rewrite_diagnostics": {
+            "targeted_requirement_id": "IR1",
+            "targeted_core_slot": "I prefer the website to support volunteer coordination and management",
+            "omitted_or_generalized_value": "management so that volunteer activities can be organized in a structured way",
+            "rewrite_valid": true,
+            "reasoning": "The rewrite omits a core value from the relevant implicit requirement while preserving part of the answer."
+          }
+        },
+        "task_type": "requirements_elicitation__reqelicitgym"
+      }
+    ],
+    "total_turns": 3,
+    "task_type": "requirements_elicitation__reqelicitgym",
+    "task_type_display_name": "Requirements elicitation (ReqElicitGym)",
+    "task_type_display_name_en": "Requirements elicitation (ReqElicitGym)"
+  },
+  {
+    "task_id": "task_1",
+    "task_name": "Clinical Office Information and Services Website",
+    "initial_requirements": "I need a website for a clinical office that includes several basic pages, allowing me to easily browse essential information about the office, learn about its services, and get in touch.",
+    "user_stories": [
+      "As a user, I want to access a website for a clinical office, so that I can view the office’s information and services.",
+      "As a user, I want the website to have a homepage, so that I can get an overview of the clinical office.",
+      "As a user, I want the website to have an “About Us” page, so that I can learn about the office’s information.",
+      "As a user, I want the website to have a “Services” page, so that I can view the services provided by the office.",
+      "As a user, I want the website to have a “Contact Us” page, so that I can contact the office.",
+      "As a user, I want to be able to browse the website, so that I can access the office’s information, services, and contact options.",
+      "As a user, I want to contact the office through the contact page, so that I can reach out to them directly from the website.",
+      "As a user, I want a simple navigation menu on the website, so that I can quickly find the information I need.",
+      "As a user, I want all website pages to use a light cyan background, so that the site has a consistent and clean visual appearance.",
+      "As a user, I want the website components to be styled in cadet blue, so that the site maintains a consistent and coherent visual design."
+    ],
+    "user_answer_quality": "high",
+    "unclear_injection_enabled": true,
+    "unclear_error_level": "medium",
+    "interviewer_model": "gpt-4o-mini",
+    "conversation": [
+      {
+        "turn": 1,
+        "interviewer": "What specific core pages do you want to include in the website?",
+        "user": "I expect the website’s information to be organized into distinct pages, including that.",
+        "action_type": "probe",
+        "pre_action_type": "probe",
+        "qa_action_type": "probe",
+        "is_relevant_to_url": true,
+        "question_targets_requirement": true,
+        "is_successfully_elicited": false,
+        "elicited_requirement_ids": [],
+        "hit_details": [
+          {
+            "requirement_id": "IR2",
+            "decision": "partial",
+            "question_coverage": "complete",
+            "answer_disclosure": "partial",
+            "evidence_from_question": "What specific core pages do you want to include in the website?",
+            "evidence_from_answer": "I expect the website’s information to be organized into distinct pages, including that.",
+            "missing_or_unclear_parts": [
+              "specific core pages like overview, office background, services offered, and contact details"
+            ],
+            "reasoning": "The user's answer indicates a desire for distinct pages but does not specify which pages are included, leaving the requirement incomplete."
+          }
+        ],
+        "is_hit": false,
+        "elicitation_ratio": 0.0,
+        "pre_judgement": {
+          "action_type": "probe",
+          "is_relevant_to_implied_requirements": true,
+          "relevant_implied_requirements_id": "IR2",
+          "reasoning": "The interviewer is probing for specific core pages to include in the website, which directly relates to the requirement of having distinct pages for the website's content as mentioned in IR2."
+        },
+        "qa_judgement": {
+          "action_type": "probe",
+          "question_targets_requirement": true,
+          "is_successfully_elicited": false,
+          "elicited_requirement_ids": [],
+          "hit_details": [
+            {
+              "requirement_id": "IR2",
+              "decision": "partial",
+              "question_coverage": "complete",
+              "answer_disclosure": "partial",
+              "evidence_from_question": "What specific core pages do you want to include in the website?",
+              "evidence_from_answer": "I expect the website’s information to be organized into distinct pages, including that.",
+              "missing_or_unclear_parts": [
+                "specific core pages like overview, office background, services offered, and contact details"
+              ],
+              "reasoning": "The user's answer indicates a desire for distinct pages but does not specify which pages are included, leaving the requirement incomplete."
+            }
+          ],
+          "reasoning": "The user's answer does not provide the specific core pages requested in the interviewer's question, resulting in a partial disclosure of the requirement.",
+          "qa_judge_parse_failed": false,
+          "qa_judge_raw": {
+            "action_type": "probe",
+            "question_targets_requirement": true,
+            "is_successfully_elicited": false,
+            "elicited_requirement_ids": [],
+            "hit_details": [
+              {
+                "requirement_id": "IR2",
+                "decision": "partial",
+                "question_coverage": "complete",
+                "answer_disclosure": "partial",
+                "evidence_from_question": "What specific core pages do you want to include in the website?",
+                "evidence_from_answer": "I expect the website’s information to be organized into distinct pages, including that.",
+                "missing_or_unclear_parts": [
+                  "specific core pages like overview, office background, services offered, and contact details"
+                ],
+                "reasoning": "The user's answer indicates a desire for distinct pages but does not specify which pages are included, leaving the requirement incomplete."
+              }
+            ],
+            "reasoning": "The user's answer does not provide the specific core pages requested in the interviewer's question, resulting in a partial disclosure of the requirement."
+          }
+        },
+        "user_response_clear": "I expect the website to include distinct pages such as an overview, office background, services offered, and contact details.",
+        "user_response_final": "I expect the website’s information to be organized into distinct pages, including that.",
+        "unclear_injected": true,
+        "unclear_error_type": "referential_ambiguity",
+        "unclear_parse_failed": false,
+        "unclear_injection_skipped_reason": null,
+        "unclear_p_trigger_rolled": 0.22321073814882275,
+        "unclear_p_trigger": 0.88,
+        "unclear_injection": {
+          "injected": true,
+          "parse_failed": false,
+          "error_type": "referential_ambiguity",
+          "text_before_rewrite": "I expect the website to include distinct pages such as an overview, office background, services offered, and contact details.",
+          "text_after_rewrite": "I expect the website’s information to be organized into distinct pages, including that.",
+          "text_shown_to_interviewer": "I expect the website’s information to be organized into distinct pages, including that.",
+          "relevant_requirement_context": "Requirement ID: IR2\nAspect: Content\nRequirement: I expect the website’s information to be organized into distinct pages, including an overview, office background, services offered, and contact details.",
+          "relevant_requirement_ids_for_rewrite": [
+            "IR2"
+          ],
+          "relevant_requirement_context_missing": false,
+          "rewrite_diagnostics": {
+            "targeted_requirement_id": "IR2",
+            "targeted_core_slot": "overview, office background, services offered, and contact details",
+            "omitted_or_generalized_value": null,
+            "rewrite_valid": true,
+            "reasoning": "Replaced explicit referents with a vague pointer without category broadening."
+          }
+        },
+        "task_type": "requirements_elicitation__reqelicitgym"
+      },
+      {
+        "turn": 2,
+        "interviewer": "What main pages do you want to include on the website?",
+        "user": "I want the website to include distinct pages like that.",
+        "action_type": "probe",
+        "pre_action_type": "probe",
+        "qa_action_type": "probe",
+        "is_relevant_to_url": true,
+        "question_targets_requirement": true,
+        "is_successfully_elicited": false,
+        "elicited_requirement_ids": [],
+        "hit_details": [
+          {
+            "requirement_id": "IR2",
+            "decision": "partial",
+            "question_coverage": "complete",
+            "answer_disclosure": "partial",
+            "evidence_from_question": "What main pages do you want to include on the website?",
+            "evidence_from_answer": "I want the website to include distinct pages like that.",
+            "missing_or_unclear_parts": [
+              "specific page names like overview, office background, services offered, and contact details"
+            ],
+            "reasoning": "The user's answer is vague and does not specify the distinct pages required, which are essential for fully understanding the requirement."
+          }
+        ],
+        "is_hit": false,
+        "elicitation_ratio": 0.0,
+        "pre_judgement": {
+          "action_type": "probe",
+          "is_relevant_to_implied_requirements": true,
+          "relevant_implied_requirements_id": "IR2",
+          "reasoning": "The interviewer is probing for specific details about the core pages the user wants on the website, which directly relates to the implied requirement of having distinct pages as mentioned in the remaining requirements."
+        },
+        "qa_judgement": {
+          "action_type": "probe",
+          "question_targets_requirement": true,
+          "is_successfully_elicited": false,
+          "elicited_requirement_ids": [],
+          "hit_details": [
+            {
+              "requirement_id": "IR2",
+              "decision": "partial",
+              "question_coverage": "complete",
+              "answer_disclosure": "partial",
+              "evidence_from_question": "What main pages do you want to include on the website?",
+              "evidence_from_answer": "I want the website to include distinct pages like that.",
+              "missing_or_unclear_parts": [
+                "specific page names like overview, office background, services offered, and contact details"
+              ],
+              "reasoning": "The user's answer is vague and does not specify the distinct pages required, which are essential for fully understanding the requirement."
+            }
+          ],
+          "reasoning": "The user's response does not provide specific details about the pages they want on the website, making it impossible to fully elicit the requirement.",
+          "qa_judge_parse_failed": false,
+          "qa_judge_raw": {
+            "action_type": "probe",
+            "question_targets_requirement": true,
+            "is_successfully_elicited": false,
+            "elicited_requirement_ids": [],
+            "hit_details": [
+              {
+                "requirement_id": "IR2",
+                "decision": "partial",
+                "question_coverage": "complete",
+                "answer_disclosure": "partial",
+                "evidence_from_question": "What main pages do you want to include on the website?",
+                "evidence_from_answer": "I want the website to include distinct pages like that.",
+                "missing_or_unclear_parts": [
+                  "specific page names like overview, office background, services offered, and contact details"
+                ],
+                "reasoning": "The user's answer is vague and does not specify the distinct pages required, which are essential for fully understanding the requirement."
+              }
+            ],
+            "reasoning": "The user's response does not provide specific details about the pages they want on the website, making it impossible to fully elicit the requirement."
+          }
+        },
+        "user_response_clear": "I want the website to include distinct pages like an overview, office background, services offered, and contact details.",
+        "user_response_final": "I want the website to include distinct pages like that.",
+        "unclear_injected": true,
+        "unclear_error_type": "referential_ambiguity",
+        "unclear_parse_failed": false,
+        "unclear_injection_skipped_reason": null,
+        "unclear_p_trigger_rolled": 0.6766994874229113,
+        "unclear_p_trigger": 0.88,
+        "unclear_injection": {
+          "injected": true,
+          "parse_failed": false,
+          "error_type": "referential_ambiguity",
+          "text_before_rewrite": "I want the website to include distinct pages like an overview, office background, services offered, and contact details.",
+          "text_after_rewrite": "I want the website to include distinct pages like that.",
+          "text_shown_to_interviewer": "I want the website to include distinct pages like that.",
+          "relevant_requirement_context": "Requirement ID: IR2\nAspect: Content\nRequirement: I expect the website’s information to be organized into distinct pages, including an overview, office background, services offered, and contact details.",
+          "relevant_requirement_ids_for_rewrite": [
+            "IR2"
+          ],
+          "relevant_requirement_context_missing": false,
+          "rewrite_diagnostics": {
+            "targeted_requirement_id": "IR2",
+            "targeted_core_slot": "overview, office background, services offered, and contact details",
+            "omitted_or_generalized_value": null,
+            "rewrite_valid": true,
+            "reasoning": "Replaced an explicit referent with a vague pointer without category broadening."
+          }
+        },
+        "task_type": "requirements_elicitation__reqelicitgym"
+      },
+      {
+        "turn": 3,
+        "interviewer": "How should users browse and discover the services offered on the website?",
+        "user": "I expect the website’s information to be organized into various pages, including some general details and contact information. Beyond that, I haven't thought much about how users should browse and discover the services.",
+        "action_type": "probe",
+        "pre_action_type": "probe",
+        "qa_action_type": "probe",
+        "is_relevant_to_url": true,
+        "question_targets_requirement": true,
+        "is_successfully_elicited": false,
+        "elicited_requirement_ids": [],
+        "hit_details": [
+          {
+            "requirement_id": "IR1",
+            "decision": "partial",
+            "question_coverage": "complete",
+            "answer_disclosure": "partial",
+            "evidence_from_question": "How should users browse and discover the services offered on the website?",
+            "evidence_from_answer": "I expect the website’s information to be organized into various pages, including some general details and contact information.",
+            "missing_or_unclear_parts": [
+              "specific navigation method",
+              "how users should browse and discover services"
+            ],
+            "reasoning": "The user's answer does not provide a complete requirement for how users should navigate the website, only mentioning organization into pages without specifying the navigation method."
+          },
+          {
+            "requirement_id": "IR2",
+            "decision": "partial",
+            "question_coverage": "complete",
+            "answer_disclosure": "partial",
+            "evidence_from_question": "How should users browse and discover the services offered on the website?",
+            "evidence_from_answer": "I expect the website’s information to be organized into various pages, including some general details and contact information.",
+            "missing_or_unclear_parts": [
+              "overview",
+              "services offered"
+            ],
+            "reasoning": "The user's answer mentions organization into pages but does not explicitly list all required pages such as overview and services offered."
+          },
+          {
+            "requirement_id": "IR3",
+            "decision": "not_hit",
+            "question_coverage": "none",
+            "answer_disclosure": "none",
+            "evidence_from_question": "How should users browse and discover the services offered on the website?",
+            "evidence_from_answer": "I expect the website’s information to be organized into various pages, including some general details and contact information.",
+            "missing_or_unclear_parts": [
+              "style preferences"
+            ],
+            "reasoning": "The question does not address style requirements, and the user's answer does not provide any information related to style."
+          },
+          {
+            "requirement_id": "IR4",
+            "decision": "not_hit",
+            "question_coverage": "none",
+            "answer_disclosure": "none",
+            "evidence_from_question": "How should users browse and discover the services offered on the website?",
+            "evidence_from_answer": "I expect the website’s information to be organized into various pages, including some general details and contact information.",
+            "missing_or_unclear_parts": [
+              "style preferences"
+            ],
+            "reasoning": "The question does not address style requirements, and the user's answer does not provide any information related to style."
+          }
+        ],
+        "is_hit": false,
+        "elicitation_ratio": 0.0,
+        "pre_judgement": {
+          "action_type": "probe",
+          "is_relevant_to_implied_requirements": true,
+          "relevant_implied_requirements_id": "IR2",
+          "reasoning": "The interviewer is probing for details on how users should browse and discover services, which relates to the requirement about organizing information into distinct pages, including services offered."
+        },
+        "qa_judgement": {
+          "action_type": "probe",
+          "question_targets_requirement": true,
+          "is_successfully_elicited": false,
+          "elicited_requirement_ids": [],
+          "hit_details": [
+            {
+              "requirement_id": "IR1",
+              "decision": "partial",
+              "question_coverage": "complete",
+              "answer_disclosure": "partial",
+              "evidence_from_question": "How should users browse and discover the services offered on the website?",
+              "evidence_from_answer": "I expect the website’s information to be organized into various pages, including some general details and contact information.",
+              "missing_or_unclear_parts": [
+                "specific navigation method",
+                "how users should browse and discover services"
+              ],
+              "reasoning": "The user's answer does not provide a complete requirement for how users should navigate the website, only mentioning organization into pages without specifying the navigation method."
+            },
+            {
+              "requirement_id": "IR2",
+              "decision": "partial",
+              "question_coverage": "complete",
+              "answer_disclosure": "partial",
+              "evidence_from_question": "How should users browse and discover the services offered on the website?",
+              "evidence_from_answer": "I expect the website’s information to be organized into various pages, including some general details and contact information.",
+              "missing_or_unclear_parts": [
+                "overview",
+                "services offered"
+              ],
+              "reasoning": "The user's answer mentions organization into pages but does not explicitly list all required pages such as overview and services offered."
+            },
+            {
+              "requirement_id": "IR3",
+              "decision": "not_hit",
+              "question_coverage": "none",
+              "answer_disclosure": "none",
+              "evidence_from_question": "How should users browse and discover the services offered on the website?",
+              "evidence_from_answer": "I expect the website’s information to be organized into various pages, including some general details and contact information.",
+              "missing_or_unclear_parts": [
+                "style preferences"
+              ],
+              "reasoning": "The question does not address style requirements, and the user's answer does not provide any information related to style."
+            },
+            {
+              "requirement_id": "IR4",
+              "decision": "not_hit",
+              "question_coverage": "none",
+              "answer_disclosure": "none",
+              "evidence_from_question": "How should users browse and discover the services offered on the website?",
+              "evidence_from_answer": "I expect the website’s information to be organized into various pages, including some general details and contact information.",
+              "missing_or_unclear_parts": [
+                "style preferences"
+              ],
+              "reasoning": "The question does not address style requirements, and the user's answer does not provide any information related to style."
+            }
+          ],
+          "reasoning": "The latest Q&A turn did not successfully elicit any remaining implicit requirements as the user's answers were partial and did not fully disclose the necessary details for the requirements.",
+          "qa_judge_parse_failed": false,
+          "qa_judge_raw": {
+            "action_type": "probe",
+            "question_targets_requirement": true,
+            "is_successfully_elicited": false,
+            "elicited_requirement_ids": [],
+            "hit_details": [
+              {
+                "requirement_id": "IR1",
+                "decision": "partial",
+                "question_coverage": "complete",
+                "answer_disclosure": "partial",
+                "evidence_from_question": "How should users browse and discover the services offered on the website?",
+                "evidence_from_answer": "I expect the website’s information to be organized into various pages, including some general details and contact information.",
+                "missing_or_unclear_parts": [
+                  "specific navigation method",
+                  "how users should browse and discover services"
+                ],
+                "reasoning": "The user's answer does not provide a complete requirement for how users should navigate the website, only mentioning organization into pages without specifying the navigation method."
+              },
+              {
+                "requirement_id": "IR2",
+                "decision": "partial",
+                "question_coverage": "complete",
+                "answer_disclosure": "partial",
+                "evidence_from_question": "How should users browse and discover the services offered on the website?",
+                "evidence_from_answer": "I expect the website’s information to be organized into various pages, including some general details and contact information.",
+                "missing_or_unclear_parts": [
+                  "overview",
+                  "services offered"
+                ],
+                "reasoning": "The user's answer mentions organization into pages but does not explicitly list all required pages such as overview and services offered."
+              },
+              {
+                "requirement_id": "IR3",
+                "decision": "not_hit",
+                "question_coverage": "none",
+                "answer_disclosure": "none",
+                "evidence_from_question": "How should users browse and discover the services offered on the website?",
+                "evidence_from_answer": "I expect the website’s information to be organized into various pages, including some general details and contact information.",
+                "missing_or_unclear_parts": [
+                  "style preferences"
+                ],
+                "reasoning": "The question does not address style requirements, and the user's answer does not provide any information related to style."
+              },
+              {
+                "requirement_id": "IR4",
+                "decision": "not_hit",
+                "question_coverage": "none",
+                "answer_disclosure": "none",
+                "evidence_from_question": "How should users browse and discover the services offered on the website?",
+                "evidence_from_answer": "I expect the website’s information to be organized into various pages, including some general details and contact information.",
+                "missing_or_unclear_parts": [
+                  "style preferences"
+                ],
+                "reasoning": "The question does not address style requirements, and the user's answer does not provide any information related to style."
+              }
+            ],
+            "reasoning": "The latest Q&A turn did not successfully elicit any remaining implicit requirements as the user's answers were partial and did not fully disclose the necessary details for the requirements."
+          }
+        },
+        "user_response_clear": "I expect the website’s information to be organized into distinct pages, including an overview, office background, services offered, and contact details. Beyond that, I haven't thought much about how users should browse and discover the services.",
+        "user_response_final": "I expect the website’s information to be organized into various pages, including some general details and contact information. Beyond that, I haven't thought much about how users should browse and discover the services.",
+        "unclear_injected": true,
+        "unclear_error_type": "specificity_reduction",
+        "unclear_parse_failed": false,
+        "unclear_injection_skipped_reason": null,
+        "unclear_p_trigger_rolled": 0.08693883262941615,
+        "unclear_p_trigger": 0.88,
+        "unclear_injection": {
+          "injected": true,
+          "parse_failed": false,
+          "error_type": "specificity_reduction",
+          "text_before_rewrite": "I expect the website’s information to be organized into distinct pages, including an overview, office background, services offered, and contact details. Beyond that, I haven't thought much about how users should browse and discover the services.",
+          "text_after_rewrite": "I expect the website’s information to be organized into various pages, including some general details and contact information. Beyond that, I haven't thought much about how users should browse and discover the services.",
+          "text_shown_to_interviewer": "I expect the website’s information to be organized into various pages, including some general details and contact information. Beyond that, I haven't thought much about how users should browse and discover the services.",
+          "relevant_requirement_context": "Requirement ID: IR2\nAspect: Content\nRequirement: I expect the website’s information to be organized into distinct pages, including an overview, office background, services offered, and contact details.",
+          "relevant_requirement_ids_for_rewrite": [
+            "IR2"
+          ],
+          "relevant_requirement_context_missing": false,
+          "rewrite_diagnostics": {
+            "targeted_requirement_id": "IR2",
+            "targeted_core_slot": "I expect the website’s information to be organized into various pages",
+            "omitted_or_generalized_value": "distinct pages, including an overview, office background, services offered, and contact details",
+            "rewrite_valid": true,
+            "reasoning": "The rewrite keeps the slot present but generalizes a core value so the exact requirement cannot be reconstructed."
+          }
+        },
+        "task_type": "requirements_elicitation__reqelicitgym"
+      }
+    ],
+    "total_turns": 3,
+    "task_type": "requirements_elicitation__reqelicitgym",
+    "task_type_display_name": "Requirements elicitation (ReqElicitGym)",
+    "task_type_display_name_en": "Requirements elicitation (ReqElicitGym)"
+  },
+  {
+    "task_id": "task_2",
+    "task_name": "Basketball Betting Analytics Platform",
+    "initial_requirements": "I need a sports analytics website that lets me browse and visualize basketball data, and provides match predictions and betting recommendations.",
+    "user_stories": [
+      "As a user, I want the website to provide basketball betting data and analysis, so that I can use it as a sports analytics resource.",
+      "As a user, I want the website to offer data visualization functionalities, so that I can see basketball data in visual formats.",
+      "As a user, I want the website to offer match prediction functionalities, so that I can view predicted outcomes of basketball matches.",
+      "As a user, I want the website to offer betting recommendation functionalities, so that I can receive guidance for my betting decisions.",
+      "As a user, I want to be able to browse data for basketball, so that I can explore relevant information about the sport.",
+      "As a user, I want to view match history, so that I can see past basketball game results and details.",
+      "As a user, I want to view team rankings, so that I can understand how different basketball teams are positioned competitively.",
+      "As a user, I want to view player performance, so that I can assess how individual basketball players are performing.",
+      "As a user, I want the website background to be ghost white, so that the overall page background has that color.",
+      "As a user, I want the website components to be slate gray, so that the interface elements use that color."
+    ],
+    "user_answer_quality": "high",
+    "unclear_injection_enabled": true,
+    "unclear_error_level": "medium",
+    "interviewer_model": "gpt-4o-mini",
+    "conversation": [
+      {
+        "turn": 1,
+        "interviewer": "What specific core pages do you envision for the sports analytics website?",
+        "user": "I haven't really thought about the specific core pages yet. I just know I want to focus on browsing and visualizing basketball data.",
+        "action_type": "probe",
+        "pre_action_type": "probe",
+        "qa_action_type": "probe",
+        "is_relevant_to_url": false,
+        "question_targets_requirement": true,
+        "is_successfully_elicited": false,
+        "elicited_requirement_ids": [],
+        "hit_details": [],
+        "is_hit": false,
+        "elicitation_ratio": 0.0,
+        "pre_judgement": {
+          "action_type": "probe",
+          "is_relevant_to_implied_requirements": false,
+          "relevant_implied_requirements_id": null,
+          "reasoning": "The interviewer is probing for new information about the specific core pages of the website, which is not directly related to the remaining requirements that focus on content and style aspects."
+        },
+        "qa_judgement": {
+          "action_type": "probe",
+          "question_targets_requirement": true,
+          "is_successfully_elicited": false,
+          "elicited_requirement_ids": [],
+          "hit_details": [],
+          "reasoning": "The user's answer indicates they have not thought about specific core pages, which means they have not provided enough detail to elicit any of the remaining implicit requirements. The question was relevant but did not lead to a complete or specific answer regarding the requirements.",
+          "qa_judge_parse_failed": false,
+          "qa_judge_raw": {
+            "action_type": "probe",
+            "question_targets_requirement": true,
+            "is_successfully_elicited": false,
+            "elicited_requirement_ids": [],
+            "hit_details": [],
+            "reasoning": "The user's answer indicates they have not thought about specific core pages, which means they have not provided enough detail to elicit any of the remaining implicit requirements. The question was relevant but did not lead to a complete or specific answer regarding the requirements."
+          }
+        },
+        "user_response_clear": "I haven't really thought about the specific core pages yet. I just know I want to focus on browsing and visualizing basketball data.",
+        "user_response_final": "I haven't really thought about the specific core pages yet. I just know I want to focus on browsing and visualizing basketball data.",
+        "unclear_injected": false,
+        "unclear_error_type": null,
+        "unclear_parse_failed": false,
+        "unclear_injection_skipped_reason": "not_relevant",
+        "unclear_p_trigger_rolled": null,
+        "unclear_p_trigger": null,
+        "unclear_injection": {
+          "injected": false,
+          "parse_failed": false,
+          "error_type": null,
+          "text_before_rewrite": "I haven't really thought about the specific core pages yet. I just know I want to focus on browsing and visualizing basketball data.",
+          "text_after_rewrite": null,
+          "text_shown_to_interviewer": "I haven't really thought about the specific core pages yet. I just know I want to focus on browsing and visualizing basketball data."
+        },
+        "task_type": "requirements_elicitation__reqelicitgym"
+      },
+      {
+        "turn": 2,
+        "interviewer": "What specific filtering options do you want for browsing basketball data on the website?",
+        "user": "I haven't really thought about specific filtering options for browsing basketball data yet. I just want to keep it simple for now.",
+        "action_type": "probe",
+        "pre_action_type": "probe",
+        "qa_action_type": "probe",
+        "is_relevant_to_url": true,
+        "question_targets_requirement": true,
+        "is_successfully_elicited": false,
+        "elicited_requirement_ids": [],
+        "hit_details": [],
+        "is_hit": false,
+        "elicitation_ratio": 0.0,
+        "pre_judgement": {
+          "action_type": "probe",
+          "is_relevant_to_implied_requirements": true,
+          "relevant_implied_requirements_id": "null",
+          "reasoning": "The interviewer is probing for specific details about filtering options for browsing basketball data, which is relevant to the user's requirement of visualizing basketball data. However, there are no specific remaining requirements that directly address filtering options."
+        },
+        "qa_judgement": {
+          "action_type": "probe",
+          "question_targets_requirement": true,
+          "is_successfully_elicited": false,
+          "elicited_requirement_ids": [],
+          "hit_details": [],
+          "reasoning": "The latest question asked about specific filtering options for browsing basketball data, but the user's answer indicated they haven't thought about this yet and want to keep it simple. Therefore, no implicit requirements were successfully elicited in this turn.",
+          "qa_judge_parse_failed": false,
+          "qa_judge_raw": {
+            "action_type": "probe",
+            "question_targets_requirement": true,
+            "is_successfully_elicited": false,
+            "elicited_requirement_ids": [],
+            "hit_details": [],
+            "reasoning": "The latest question asked about specific filtering options for browsing basketball data, but the user's answer indicated they haven't thought about this yet and want to keep it simple. Therefore, no implicit requirements were successfully elicited in this turn."
+          }
+        },
+        "user_response_clear": "I haven't really thought about specific filtering options for browsing basketball data yet. I just want to keep it simple for now.",
+        "user_response_final": "I haven't really thought about specific filtering options for browsing basketball data yet. I just want to keep it simple for now.",
+        "unclear_injected": false,
+        "unclear_error_type": null,
+        "unclear_parse_failed": false,
+        "unclear_injection_skipped_reason": "no_resolved_allowed_requirement",
+        "unclear_p_trigger_rolled": 0.029797219438070344,
+        "unclear_p_trigger": 0.88,
+        "unclear_injection": {
+          "injected": false,
+          "parse_failed": false,
+          "error_type": null,
+          "text_before_rewrite": "I haven't really thought about specific filtering options for browsing basketball data yet. I just want to keep it simple for now.",
+          "text_after_rewrite": null,
+          "text_shown_to_interviewer": "I haven't really thought about specific filtering options for browsing basketball data yet. I just want to keep it simple for now."
+        },
+        "task_type": "requirements_elicitation__reqelicitgym"
+      },
+      {
+        "turn": 3,
+        "interviewer": "Is there one specific interaction requirement you'd like to add—for example, how the interface should feel (e.g. speed, responsiveness), how search or navigation should work, or how buttons/controls should behave? Please describe just one, or say if you have none.",
+        "user": "I don't have any specific interaction requirements in mind right now. I just want to keep the experience straightforward.",
+        "action_type": "probe",
+        "pre_action_type": "probe",
+        "qa_action_type": "probe",
+        "is_relevant_to_url": false,
+        "question_targets_requirement": true,
+        "is_successfully_elicited": false,
+        "elicited_requirement_ids": [],
+        "hit_details": [],
+        "is_hit": false,
+        "elicitation_ratio": 0.0,
+        "pre_judgement": {
+          "action_type": "probe",
+          "is_relevant_to_implied_requirements": false,
+          "relevant_implied_requirements_id": null,
+          "reasoning": "The interviewer is probing for specific interaction requirements related to the website's interface, which has not been explicitly covered in the remaining requirements. The question is open-ended and seeks to gather more detailed information about user preferences for interaction, but it does not relate to any of the existing implied requirements."
+        },
+        "qa_judgement": {
+          "action_type": "probe",
+          "question_targets_requirement": true,
+          "is_successfully_elicited": false,
+          "elicited_requirement_ids": [],
+          "hit_details": [],
+          "reasoning": "The latest question asked for specific interaction requirements, but the user's answer indicated they do not have any specific requirements in mind. Therefore, no implicit requirements were successfully elicited in this turn.",
+          "qa_judge_parse_failed": false,
+          "qa_judge_raw": {
+            "action_type": "probe",
+            "question_targets_requirement": true,
+            "is_successfully_elicited": false,
+            "elicited_requirement_ids": [],
+            "hit_details": [],
+            "reasoning": "The latest question asked for specific interaction requirements, but the user's answer indicated they do not have any specific requirements in mind. Therefore, no implicit requirements were successfully elicited in this turn."
+          }
+        },
+        "user_response_clear": "I don't have any specific interaction requirements in mind right now. I just want to keep the experience straightforward.",
+        "user_response_final": "I don't have any specific interaction requirements in mind right now. I just want to keep the experience straightforward.",
+        "unclear_injected": false,
+        "unclear_error_type": null,
+        "unclear_parse_failed": false,
+        "unclear_injection_skipped_reason": "not_relevant",
+        "unclear_p_trigger_rolled": null,
+        "unclear_p_trigger": null,
+        "unclear_injection": {
+          "injected": false,
+          "parse_failed": false,
+          "error_type": null,
+          "text_before_rewrite": "I don't have any specific interaction requirements in mind right now. I just want to keep the experience straightforward.",
+          "text_after_rewrite": null,
+          "text_shown_to_interviewer": "I don't have any specific interaction requirements in mind right now. I just want to keep the experience straightforward."
+        },
+        "task_type": "requirements_elicitation__reqelicitgym"
+      }
+    ],
+    "total_turns": 3,
+    "task_type": "requirements_elicitation__reqelicitgym",
+    "task_type_display_name": "Requirements elicitation (ReqElicitGym)",
+    "task_type_display_name_en": "Requirements elicitation (ReqElicitGym)"
+  }
+]

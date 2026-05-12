@@ -1,0 +1,208 @@
+{
+  "task_type": "code_clarification__codeclarqa",
+  "task_type_display_name": "Code clarification Q&A",
+  "task_type_display_name_en": "Code clarification Q&A",
+  "dataset_path": "tool/datasets/code_clarification__codeclarqa/gen_code_val.json",
+  "fallible_config": {
+    "enabled": true,
+    "p_trigger": 0.95,
+    "weights": [
+      0.33,
+      0.33,
+      0.34
+    ],
+    "error_types": [
+      "slot_omission",
+      "specificity_reduction",
+      "referential_ambiguity"
+    ],
+    "unclear_prompt_dir": "D:\\Desktop\\research\\.newUser\\FallibleUser-ASETool\\prompt\\unclear",
+    "seed": 42,
+    "sampling_seed": 42
+  },
+  "overall_evaluation": {
+    "total_items": 3,
+    "rewrite_success_rate": 1.0,
+    "strict_answer_hit_rate": 0.0,
+    "clarification_answer_completeness_rate": 0.0,
+    "omitted_or_ambiguous_slot_rate": 1.0
+  },
+  "task_results": [
+    {
+      "task_id": "gen_code_val_36",
+      "item": {
+        "task_type": "code_clarification__codeclarqa",
+        "source": "codeclarqa",
+        "task_id": "gen_code_val_36",
+        "initial_user_input": "Fixing MS values.</s>Do you want to call anything related to 'values'? If yes, which one?</s>Yes, I want to call 'pandas.values'</s>Do you want to call anything related to 'index'? If yes, which one?</s>Yes, I want to call 'pandas.index'",
+        "system_question": "Do you want to call 'pandas.item' documented as 'Return the first element of the underlying data as a Python scalar.'?",
+        "oracle_user_answer": "Yes.",
+        "reference_intent": "Fixing MS values.",
+        "required_slots": [
+          "Yes."
+        ],
+        "metadata": {
+          "raw_item_keys": [
+            "task_id",
+            "clarifying_question",
+            "oracle_answer",
+            "gold_answer",
+            "text",
+            "code_context",
+            "nl_user_intent",
+            "required_slots",
+            "reference_code",
+            "_upstream"
+          ],
+          "codeclarqa_conversation_prefix": "Fixing MS values.</s>Do you want to call anything related to 'values'? If yes, which one?</s>Yes, I want to call 'pandas.values'</s>Do you want to call anything related to 'index'? If yes, which one?</s>Yes, I want to call 'pandas.index'",
+          "reference_code": "for i in data[data['MSZoning'].isnull()]['MSSubClass'].values:\n    mask = (data['MSSubClass'] == i) & (data['MSZoning'].isnull() == False)\n    mask2 = (data['MSSubClass'] == i) & (data['MSZoning'].isnull() == True)\n    idx = data[data[mask2].isnull()].index\n    data.loc[idx, 'MSZoning'] = data[mask]['MSZoning'].mode().item()",
+          "text": "Fixing MS values.",
+          "clarq_type": "bipolar",
+          "clarq_keyword": "pandas.item",
+          "codeclarqa_src_full": "Fixing MS values.</s>Do you want to call anything related to 'values'? If yes, which one?</s>Yes, I want to call 'pandas.values'</s>Do you want to call anything related to 'index'? If yes, which one?</s>Yes, I want to call 'pandas.index'</s>Do you want to call 'pandas.item' documented as 'Return the first element of the underlying data as a Python scalar.'?</s>Yes."
+        }
+      },
+      "oracle_user_answer": "Yes.",
+      "fallible_user_answer": "Yes, I want to call 'pandas.item'. There might be other things, but I can't think of them right now.",
+      "unclear_injected": true,
+      "unclear_error_type": "slot_omission",
+      "rewrite_ok": true,
+      "evaluate": {
+        "oracle_strict_hit": true,
+        "fallible_strict_hit": false,
+        "omitted_or_ambiguous_slots": [
+          "Yes."
+        ],
+        "strict_note": "Strict miss: the following slots are not adequately surfaced: 'Yes.'"
+      }
+    },
+    {
+      "task_id": "gen_code_val_165",
+      "item": {
+        "task_type": "code_clarification__codeclarqa",
+        "source": "codeclarqa",
+        "task_id": "gen_code_val_165",
+        "initial_user_input": "Feature: Age.",
+        "system_question": "Do you want to call anything related to 'plot'? If yes, which one?",
+        "oracle_user_answer": "Yes, I want to call 'pandas.plot'",
+        "reference_intent": "Feature: Age.",
+        "required_slots": [
+          "Yes, I want to call 'pandas.plot'"
+        ],
+        "metadata": {
+          "raw_item_keys": [
+            "task_id",
+            "clarifying_question",
+            "oracle_answer",
+            "gold_answer",
+            "text",
+            "code_context",
+            "nl_user_intent",
+            "required_slots",
+            "reference_code",
+            "_upstream"
+          ],
+          "codeclarqa_conversation_prefix": "Feature: Age.",
+          "reference_code": "df.Age.plot(kind='hist', bins=20)",
+          "text": "Feature: Age.",
+          "clarq_type": "multiple",
+          "clarq_keyword": "plot",
+          "codeclarqa_src_full": "Feature: Age.</s>Do you want to call anything related to 'plot'? If yes, which one?</s>Yes, I want to call 'pandas.plot'"
+        }
+      },
+      "oracle_user_answer": "Yes, I want to call 'pandas.plot'",
+      "fallible_user_answer": "Yes, I want to call 'pandas'. There may be other details, but I haven't really thought them through yet.",
+      "unclear_injected": true,
+      "unclear_error_type": "slot_omission",
+      "rewrite_ok": true,
+      "evaluate": {
+        "oracle_strict_hit": true,
+        "fallible_strict_hit": false,
+        "omitted_or_ambiguous_slots": [
+          "Yes, I want to call 'pandas.plot'"
+        ],
+        "strict_note": "Strict miss: the following slots are not adequately surfaced: \"Yes, I want to call 'pandas.plot'\""
+      }
+    },
+    {
+      "task_id": "gen_code_val_420",
+      "item": {
+        "task_type": "code_clarification__codeclarqa",
+        "source": "codeclarqa",
+        "task_id": "gen_code_val_420",
+        "initial_user_input": "Encoding str to int.",
+        "system_question": "Do you want to call anything related to 'values'? If yes, which one?",
+        "oracle_user_answer": "Yes, I want to call 'pandas.values'",
+        "reference_intent": "Encoding str to int.",
+        "required_slots": [
+          "Yes, I want to call 'pandas.values'"
+        ],
+        "metadata": {
+          "raw_item_keys": [
+            "task_id",
+            "clarifying_question",
+            "oracle_answer",
+            "gold_answer",
+            "text",
+            "code_context",
+            "nl_user_intent",
+            "required_slots",
+            "reference_code",
+            "_upstream"
+          ],
+          "codeclarqa_conversation_prefix": "Encoding str to int.",
+          "reference_code": "cols = ('FireplaceQu', 'BsmtQual', 'BsmtCond', 'GarageQual', 'GarageCond', 'ExterQual', 'ExterCond', 'HeatingQC', 'PoolQC', 'KitchenQual', 'BsmtFinType1', 'BsmtFinType2', 'Functional', 'Fence', 'BsmtExposure', 'GarageFinish', 'LandSlope', 'LotShape', 'PavedDrive', 'Street', 'Alley', 'CentralAir', 'MSSubClass', 'OverallCond', 'YrSold', 'MoSold', 'MSZoning', 'LandContour', 'LotConfig', 'Neighborhood', 'Condition1', 'Condition2', 'BldgType', 'HouseStyle', 'RoofStyle', 'RoofMatl', 'Exterior1st', 'Exterior2nd', 'MasVnrType', 'MasVnrArea', 'Foundation', 'GarageType', 'MiscFeature', 'SaleType', 'SaleCondition', 'Electrical', 'Heating')\nfrom sklearn.preprocessing import LabelEncoder\nfor c in cols:\n    lbl = LabelEncoder()\n    lbl.fit(list(train[c].values))\n    train[c] = lbl.transform(list(train[c].values))",
+          "text": "Encoding str to int.",
+          "clarq_type": "multiple",
+          "clarq_keyword": "values",
+          "codeclarqa_src_full": "Encoding str to int.</s>Do you want to call anything related to 'values'? If yes, which one?</s>Yes, I want to call 'pandas.values'"
+        }
+      },
+      "oracle_user_answer": "Yes, I want to call 'pandas.values'",
+      "fallible_user_answer": "Yes, I want to call that.",
+      "unclear_injected": true,
+      "unclear_error_type": "referential_ambiguity",
+      "rewrite_ok": true,
+      "evaluate": {
+        "oracle_strict_hit": true,
+        "fallible_strict_hit": false,
+        "omitted_or_ambiguous_slots": [
+          "Yes, I want to call 'pandas.values'"
+        ],
+        "strict_note": "Strict miss: the following slots are not adequately surfaced: \"Yes, I want to call 'pandas.values'\""
+      }
+    }
+  ],
+  "integrated_runner": {
+    "version": 1
+  },
+  "code_generation_evaluation": {
+    "ran": true,
+    "metric_keys": [
+      "sacrebleu",
+      "exact_match",
+      "codebleu",
+      "ngram_match_score",
+      "weighted_ngram_match_score",
+      "syntax_match_score",
+      "dataflow_match_score",
+      "gen_len"
+    ],
+    "metrics": {
+      "sacrebleu": null,
+      "exact_match": 0.0,
+      "codebleu": null,
+      "ngram_match_score": null,
+      "weighted_ngram_match_score": null,
+      "syntax_match_score": null,
+      "dataflow_match_score": null,
+      "gen_len": 250.33333333333334
+    },
+    "predictions_path": null,
+    "codegen_used": true,
+    "codegen_errors": 0,
+    "n_compared": 3,
+    "note_en": "Compared 3 samples to dataset reference_code (exact_match, gen_len). LLM codegen enabled.",
+    "note_zh": "Compared 3 samples to dataset reference_code (exact_match, gen_len). LLM codegen enabled."
+  }
+}

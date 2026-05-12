@@ -1,0 +1,30 @@
+[
+  {
+    "task_type": "code_requirement_clarification__clarifygpt",
+    "source": "ClarifyGPT/src/prompt/prompt_mbpp.py",
+    "task_id": "mbpp_merge_dictionaries_three",
+    "initial_user_input": "import collections as ct\ndef merge_dictionaries_three(dict1,dict2, dict3):\n    '''\n    Write a function to merge three dictionaries into a single dictionary.\n    '''",
+    "system_question": "Clarifying questions about the ambiguous requirement versus candidate solutions:\n1. What should be the type of the output? `ChainMap` object or a regular dictionary?\n2. Should the merged dictionary contain all key-value pairs from all three input dictionaries, and what should happen if there are overlapping keys?\n3. Can you provide an input-output example to help us better understand your requirement?",
+    "oracle_user_answer": "I want the return value to be a normal Python dictionary (not something that behaves like ChainMap). It should combine all key/value pairs from dict1, dict2, then dict3, and when keys collide the later dictionary in that merge order wins. Happy to sketch a tiny example if helpful.",
+    "reference_intent": "merge three dictionaries",
+    "required_slots": [
+      "normal Python dictionary",
+      "not something that behaves like ChainMap",
+      "key/value pairs",
+      "later dictionary in that merge order wins",
+      "tiny example"
+    ],
+    "metadata": {"origin": "few_shot_prompt_mbpp"}
+  },
+  {
+    "task_type": "code_requirement_clarification__clarifygpt",
+    "source": "ClarifyGPT/src/prompt/prompt_mbpp.py",
+    "task_id": "mbpp_lateral_surface",
+    "initial_user_input": "def lateralsuface_cylinder(r,h):\n    '''\n    Write a function to find the lateral surface area of a cylinder.\n    '''",
+    "system_question": "Clarifying questions comparing candidate solutions:\n1. What do the input parameters `r` and `h` mean respectively?\n2. Is it acceptable to use an approximation for the value of π, or should the exact value be used?",
+    "oracle_user_answer": "`r` is radius and `h` is height (both numeric). I'd like to use Python's precise value of pi via math.pi instead of rounding to constants like 3.1415 only.",
+    "reference_intent": "cylinder lateral surface area",
+    "required_slots": ["radius", "height", "math.pi"],
+    "metadata": {"origin": "few_shot_prompt_mbpp"}
+  }
+]
